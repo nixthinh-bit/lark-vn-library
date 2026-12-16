@@ -251,6 +251,23 @@
               ]
             },
             {
+              "token": "LiYEwEkA9iGpKGkNyhtcxGDRnYb",
+              "title": "Dola đã sẵn sàng cho doanh nghiệp",
+              "desc": "Bản tiếng Việt của bài \"Dola is Now Ready for Business\": Dola làm việc trên ngữ cảnh đã kết nối của đội, tạo tài liệu, báo cáo, video với Seedance, hình ảnh với Seedream, website tương tác, bảng tính, và AI nằm trong ranh giới bảo mật của doanh nghiệp.",
+              "audience": [
+                "enduser",
+                "trienkhai"
+              ],
+              "level": "Cơ bản",
+              "lang": "VI",
+              "minutes": 5,
+              "shared": true,
+              "created": "2026-12-04",
+              "topics": [
+                "ai"
+              ]
+            },
+            {
               "token": "Or9NwxJf4ilihfkeHwIcAXWvnTg",
               "title": "Dola Work Customer Deck",
               "desc": "Bộ slide HTML giới thiệu Dola Work cho khách hàng, dùng để trình bày trong buổi gặp hoặc gửi kèm sau buổi demo.",
@@ -613,6 +630,22 @@
         }
       ],
       "docs": [
+        {
+          "token": "ZFQ3wOU7niCYdrkB4jbc3LOFnjh",
+          "title": "AHA Computer Doctor for Mac (English)",
+          "desc": "Bản tiếng Anh của hướng dẫn AHA Doctor: mục đích, link tải bản x86 và arm64, cách chạy chẩn đoán mạng và gửi phản hồi. Dùng khi người dùng hoặc IT của khách cần tài liệu tiếng Anh.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Cơ bản",
+          "lang": "EN",
+          "minutes": 5,
+          "shared": true,
+          "created": "2026-08-31",
+          "topics": [
+            "kythuat"
+          ]
+        },
         {
           "token": "TZWqwUpN6igEtPkUhKdcJLjLndh",
           "title": "AHA Doctor cho Mac",
