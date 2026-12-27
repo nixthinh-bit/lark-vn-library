@@ -22,12 +22,19 @@ for _g in data["groups"]:
     for _c in (_g["subgroups"] if "subgroups" in _g else [_g]):
         _c["docs"] = [d for d in _c["docs"] if not d.get("hidden")]
 
-# Newest first within each group / subgroup, by wiki node creation date.
+# Dola docs lead, starting with the Dola Work intro; the rest is newest first, by wiki node creation date.
+PIN = "S9XZwp1D2iGKJrkwY44ctdxnnLb"
+
+
+def doc_order(d):
+    return (d["token"] == PIN, "dola" in d["title"].lower(), d.get("created", ""))
+
+
 for _g in data["groups"]:
     if _g.get("keep_order"):
         continue
     for _docs in ([sg["docs"] for sg in _g["subgroups"]] if "subgroups" in _g else [_g["docs"]]):
-        _docs.sort(key=lambda d: d.get("created", ""), reverse=True)
+        _docs.sort(key=doc_order, reverse=True)
 WIKI = meta["wiki_base"]
 
 _FAV = (
@@ -896,9 +903,8 @@ D_JS = """
   window.ringBuild(null);
 }})();
 """
-# Newest first, but the Dola Work intro is pinned to the centre (first) slot.
-PIN = "S9XZwp1D2iGKJrkwY44ctdxnnLb"
-_ring = sorted(all_docs, key=lambda d: (d["token"] != PIN, "".join(chr(255 - ord(c)) for c in d.get("created", ""))))
+# Same order as the sections: Dola Work intro in the centre slot, other Dola docs, then newest first.
+_ring = sorted(all_docs, key=doc_order, reverse=True)
 RING_JSON = json.dumps(
     [{"t": d["title"], "d": d["desc"], "u": WIKI + d["token"], "tp": d.get("topics", []),
       "m": d["minutes"], "l": d["level"], "lv": LEVEL.get(d["level"], "lv1")} for d in _ring],
