@@ -22,12 +22,19 @@ for _g in data["groups"]:
     for _c in (_g["subgroups"] if "subgroups" in _g else [_g]):
         _c["docs"] = [d for d in _c["docs"] if not d.get("hidden")]
 
-# Newest first within each group / subgroup, by wiki node creation date.
+# Dola docs lead, starting with the Dola Work intro; the rest is newest first, by wiki node creation date.
+PIN = "S9XZwp1D2iGKJrkwY44ctdxnnLb"
+
+
+def doc_order(d):
+    return (d["token"] == PIN, "dola" in d["title"].lower(), d.get("created", ""))
+
+
 for _g in data["groups"]:
     if _g.get("keep_order"):
         continue
     for _docs in ([sg["docs"] for sg in _g["subgroups"]] if "subgroups" in _g else [_g["docs"]]):
-        _docs.sort(key=lambda d: d.get("created", ""), reverse=True)
+        _docs.sort(key=doc_order, reverse=True)
 WIKI = meta["wiki_base"]
 
 _FAV = (
@@ -424,20 +431,17 @@ nav::-webkit-scrollbar {{ display: none; }}
 }}
 .tab:hover {{ color: var(--text); }}
 .tab.on {{ color: var(--brand); border-bottom-color: var(--brand); }}
-.grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 22px; perspective: 1100px; }}
+.grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); gap: 22px; }}
 .card {{
   display: flex; flex-direction: column; gap: 9px; padding: 22px 22px 17px; background: #fff;
   border: 1px solid rgba(255,255,255,.9); border-radius: 28px; position: relative; overflow: hidden;
   box-shadow: 0 26px 36px -22px rgba(25,60,170,.45), 0 0 0 1px var(--line-soft);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform .16s ease-out, box-shadow .2s;
 }}
 .card::after {{
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s;
   background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(51,112,255,.14), transparent 60%);
 }}
 .card:hover {{
-  transform: translateY(-8px) scale(1.02) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   box-shadow: 0 40px 50px -24px rgba(25,60,170,.6), 0 0 0 1px #d3ddf5;
 }}
 .card:hover::after {{ opacity: 1; }}
@@ -626,16 +630,6 @@ footer b {{ color: #cbd3e2; }}
     kv.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * 10).toFixed(2) + 'deg');
   }});
   hero.addEventListener('pointerleave', function () {{ kv.style.setProperty('--ry', '0deg'); kv.style.setProperty('--rx', '0deg'); }});
-  document.addEventListener('pointermove', function (e) {{
-    var el = e.target.closest && e.target.closest('.card'); if (!el) return;
-    var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    el.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg'); el.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
-    el.style.setProperty('--mx', ((x + .5) * 100).toFixed(1) + '%'); el.style.setProperty('--my', ((y + .5) * 100).toFixed(1) + '%');
-  }}, {{ passive: true }});
-  document.addEventListener('pointerout', function (e) {{
-    var el = e.target.closest && e.target.closest('.card');
-    if (el && !el.contains(e.relatedTarget)) {{ el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); }}
-  }});
 }})();
 (function () {{
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -679,35 +673,31 @@ D_CSS = """
 .topic:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,20,100,.35); }
 .topic.on { background: #fff; color: #0c1b52; box-shadow: 0 5px 0 #aebfee; }
 .topic.on span { background: #eaf0ff; color: #1d54e0; }
-.ring { position: relative; height: 430px; perspective: 1700px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.spin { position: absolute; left: 50%; top: 46%; width: 290px; height: 240px; margin: -120px 0 0 -145px; transform-style: preserve-3d; }
-.ritem { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--R)); }
-.rc { position: absolute; inset: 0; display: block; color: #0c1b52; transform-style: preserve-3d; }
-.rf {
-  position: absolute; inset: 0; display: flex; flex-direction: column; gap: 9px; padding: 20px; border-radius: 22px;
-  background: #fff; transform: translateZ(12px); backface-visibility: hidden; opacity: var(--o, 1);
-}
-.rb { position: absolute; inset: 0; border-radius: 22px; background: #9db3ee; transform: translateZ(-12px) rotateY(180deg); opacity: var(--o, 1); }
-.rs { position: absolute; background: linear-gradient(90deg, #7f9be6, #a9bdf2); opacity: var(--o, 1); }
-.rs.l { top: 22px; bottom: 22px; left: -12px; width: 24px; transform: rotateY(-90deg); }
-.rs.r { top: 22px; bottom: 22px; left: calc(100% - 12px); width: 24px; transform: rotateY(90deg); }
+.ring { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.spin { position: absolute; inset: 0; perspective: 1300px; }
+/* xoe bai: moi the la mot khoi rieng, .e1-.e4 la cac lop tao do day, .s la lop to toi khi the lui ra sau */
+.rc { position: absolute; left: 50%; top: 50%; width: 290px; height: 240px; margin: -120px 0 0 -145px; display: block; color: #0c1b52; transform-style: preserve-3d; will-change: transform; -webkit-user-drag: none; }
+.rc > * { position: absolute; inset: 0; border-radius: 24px; }
+.rc .e { background: #a9bbee; }
+.rc .e1 { transform: translateZ(-12px); background: #8ea5e6; box-shadow: 0 30px 44px -14px rgba(0,10,80,.5); }
+.rc .e2 { transform: translateZ(-9px); }
+.rc .e3 { transform: translateZ(-6px); }
+.rc .e4 { transform: translateZ(-3px); background: #c9d5f7; }
+.rc .s { background: #17338f; opacity: 0; pointer-events: none; transform: translateZ(.5px); }
+.rf { background: #fff; display: flex; flex-direction: column; gap: 9px; padding: 20px; overflow: hidden; }
 .rf h3 { font-size: 18px; line-height: 1.28; letter-spacing: -.015em; }
 .rf p { font-size: 13px; line-height: 1.55; color: #46557f; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .rf .time { margin-top: auto; color: #1d54e0; font-weight: 600; }
 /* bouncing hover */
 @keyframes bounce { 0% { translate: 0 0; } 28% { translate: 0 -16px; } 50% { translate: 0 2px; } 68% { translate: 0 -7px; } 84% { translate: 0 1px; } 100% { translate: 0 0; } }
 @media (prefers-reduced-motion: no-preference) {
-  .card:not(.soon):hover, .feature:hover, .dlink:hover, .rc:hover { animation: bounce .7s ease-out; }
+  .feature:hover, .dlink:hover { animation: bounce .7s ease-out; }
 }
-.deco { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-.di { position: absolute; height: auto; animation: spin-in .8s cubic-bezier(.34,1.56,.64,1) both, bob 3.6s ease-in-out .8s infinite alternate; filter: drop-shadow(0 8px 8px rgba(0,10,80,.3)); }
-.di.out { animation: spin-out .3s ease-in both; }
-@keyframes spin-in { from { transform: rotate(-320deg) scale(0); opacity: 0; } to { transform: rotate(var(--r, 0deg)) scale(1); opacity: 1; } }
-@keyframes spin-out { from { transform: rotate(var(--r, 0deg)) scale(1); opacity: 1; } to { transform: rotate(260deg) scale(0); opacity: 0; } }
-@keyframes bob { to { translate: 0 -9px; } }
+.deco { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.di { position: absolute; height: auto; will-change: transform; }
 @media (max-width: 1000px) { .deco { display: none; } }
 .rnav {
-  position: absolute; top: 46%; width: 52px; height: 52px; margin-top: -26px; border: 0; border-radius: 50%; z-index: 5;
+  position: absolute; top: 46%; width: 52px; height: 52px; margin-top: -26px; border: 0; border-radius: 50%; z-index: 200;
   background: #fff; color: #0c1b52; font-size: 24px; font-weight: 700; box-shadow: 0 7px 0 #aebfee, 0 16px 20px -8px rgba(0,10,80,.6);
 }
 .rnav:active { transform: translateY(4px); box-shadow: 0 3px 0 #aebfee; }
@@ -733,7 +723,7 @@ body { background: linear-gradient(180deg, #2756d6 0, #1f4cc4 45%, #173b9e 100%)
 .card::after { display: none; }
 .card h3 { color: #0c1b52; }
 .card:hover { box-shadow: 0 10px 0 #9db3ee, 0 46px 46px -20px rgba(0,10,80,.8); }
-.card:active { transform: translateY(6px); box-shadow: 0 4px 0 #9db3ee; }
+.card:active { box-shadow: 0 5px 0 #9db3ee, 0 34px 36px -20px rgba(0,10,80,.7); }
 .feature { background: #fff; color: #0c1b52; border-radius: 28px; box-shadow: 0 12px 0 #9db3ee, 0 38px 40px -20px rgba(0,10,80,.7); }
 .feature p { color: #46557f; }
 .feature .badge { background: var(--brand-soft); color: var(--brand-dk); }
@@ -746,7 +736,7 @@ body { background: linear-gradient(180deg, #2756d6 0, #1f4cc4 45%, #173b9e 100%)
 .section.dark { background: #0b1a52; }
 .empty { color: #dbe5ff; }
 .hero p.ring-hint { text-align: center; font-size: 13px; color: #dbe5ff; max-width: none; margin: 0; padding-bottom: 30px; }
-@media (max-width: 900px) { .ring { height: 400px; } .ring-bar h2 { font-size: 22px; } }
+@media (max-width: 900px) { .ring-bar h2 { font-size: 22px; } }
 .card.soon { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.4); min-height: 140px; }
 .card.soon h3 { color: #fff; } .card.soon p { color: #dbe5ff; }
 .card.soon .badge { background: rgba(255,255,255,.2); color: #fff; }
@@ -754,8 +744,7 @@ body { background: linear-gradient(180deg, #2756d6 0, #1f4cc4 45%, #173b9e 100%)
 /* khoang cach gon hon */
 .hero { padding: 40px 0 16px; }
 .ring-gap { height: 20px; }
-.ring { height: 330px; }
-.spin { top: 50%; }
+.ring { height: 350px; }
 .rnav { top: 50%; }
 .hero p.ring-hint { padding-bottom: 20px; }
 .section { padding: 48px 0; }
@@ -767,75 +756,155 @@ body { background: linear-gradient(180deg, #2756d6 0, #1f4cc4 45%, #173b9e 100%)
 .dark-grid { gap: 32px; }
 .feature { padding: 28px 28px 24px; }
 footer { padding: 26px 0; }
-@media (max-width: 900px) { .hero { padding: 32px 0 12px; } .ring { height: 330px; } .section { padding: 36px 0; } }
+@media (max-width: 900px) { .hero { padding: 32px 0 12px; } .section { padding: 36px 0; } }
 """
 D_JS = """
 (function () {{
   var DATA = __RING__, spin = document.getElementById('spin'), ring = document.getElementById('ring');
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var list = [], step = 45, R = 400, cur = 0, tgt = 0, idx = 0, drag = null, moved = 0;
+  var list = [], cards = [], n = 0, loop = false;
   function esc(t) {{ return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }}
+  /* lo xo: tinh theo thoi gian that nen 60Hz hay 120Hz deu nhu nhau */
+  function Spring(v, k, r) {{ this.x = this.t = v; this.v = 0; this.k = k; this.c = 2 * r * Math.sqrt(k); }}
+  Spring.prototype.step = function (dt) {{
+    if (calm) {{ this.x = this.t; this.v = 0; return false; }}
+    for (var m = Math.max(1, Math.ceil(dt * 240)), h = dt / m; m--;) {{ this.v += (this.k * (this.t - this.x) - this.c * this.v) * h; this.x += this.v * h; }}
+    if (Math.abs(this.v) < .002 && Math.abs(this.t - this.x) < .0005) {{ this.x = this.t; this.v = 0; return false; }}
+    return true;
+  }};
+  var pos = new Spring(0, 130, .74), tx = new Spring(0, 140, .85), ty = new Spring(0, 140, .85), lift = new Spring(0, 170, .7);
+  var W = ring.clientWidth, drag = null, moved = 0, raf = 0, last = 0, shown = 0;
   window.ringBuild = function (topic) {{
     list = DATA.filter(function (d) {{ return !topic || d.tp.indexOf(topic) > -1; }}).slice(0, 8);
-    var n = Math.max(list.length, 5);
-    step = 360 / n; R = Math.round(145 / Math.tan(Math.PI / n)) + 46;
-    spin.style.setProperty('--step', step + 'deg'); spin.style.setProperty('--R', R + 'px');
+    n = list.length; loop = n >= 5;
     spin.innerHTML = list.map(function (d, i) {{
-      return '<div class="ritem" style="--i:' + i + '"><a class="rc" href="' + d.u + '" target="_blank" rel="noopener" data-i="' + i + '"><div class="rf">' +
+      return '<a class="rc" draggable="false" href="' + d.u + '" target="_blank" rel="noopener" data-i="' + i + '"><i class="e e1"></i><i class="e e2"></i><i class="e e3"></i><i class="e e4"></i><div class="rf">' +
         '<div class="badges"><span class="badge ' + d.lv + '">' + esc(d.l) + '</span></div><h3>' + esc(d.t) + '</h3><p>' + esc(d.d) +
-        '</p><span class="time">' + d.m + ' phút đọc</span></div><i class="rb"></i><i class="rs l"></i><i class="rs r"></i></a></div>';
+        '</p><span class="time">' + d.m + ' phút đọc</span></div><i class="s"></i></a>';
     }}).join('');
-    idx = 0; tgt = cur = 0; lastN = 0; if (typeof decorate === 'function') decorate();
+    cards = [].map.call(spin.children, function (el) {{ return {{ el: el, s: el.lastChild, kids: [].slice.call(el.children, 0, -1), z: null, o: 1 }}; }});
+    pos.x = pos.t = pos.v = shown = 0; draw(); decorate();
   }};
-  var ICONS = __ICONS__, lastN = -1, lastSet = [];
-  // 10 vi tri co dinh (% cua vong): 5 ben trai, 5 ben phai doi xung qua truc giua, xep so le thanh mot cum gon.
-  var SLOTS = [[10,22],[15,35],[10,48],[15,61],[10,74],[90,22],[85,35],[90,48],[85,61],[90,74]];
-  function decorate() {{
-    var pool = ICONS.map(function (_, i) {{ return i; }}).filter(function (i) {{ return lastSet.indexOf(i) < 0; }});
-    pool.sort(function () {{ return Math.random() - .5; }});
-    var pick = pool.slice(0, SLOTS.length), sizes = [32, 40, 48], el = document.getElementById('deco');
-    [].forEach.call(el.children, function (c) {{ c.classList.add('out'); }});
-    var html = pick.map(function (k, j) {{
-      var sz = sizes[Math.floor(Math.random() * 3)], rot = Math.round(Math.random() * 40 - 20),
-          x = SLOTS[j][0] + (Math.random() * 1.6 - .8), y = SLOTS[j][1] + (Math.random() * 1.6 - .8);
-      return '<img class="di" alt="" src="' + ICONS[k] + '" style="width:' + sz + 'px;left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%;margin:-' + (sz / 2) + 'px 0 0 -' + (sz / 2) + 'px;--r:' + rot + 'deg;animation-delay:' + (j * .06) + 's,' + (.8 + j * .06) + 's">';
-    }}).join('');
-    setTimeout(function () {{ el.innerHTML = html; }}, el.children.length ? 300 : 0);
-    lastSet = pick;
+  /* vi tri cua the cach the chinh d buoc: lech ngang, ha thap dan, nghieng dan */
+  function pose(d) {{
+    var a = Math.abs(d), t = Math.sin(Math.min(a, 1) * Math.PI / 2), f = Math.min(1, Math.max(.5, W / 900));
+    return {{ x: d * 122 * f, y: a * a * 9 - (1 - t) * 12, z: -a * 46, rz: d * 6.5, sh: Math.min(.4, a * .13), o: 1 - Math.max(0, Math.min(1, (a - 2.3) / .6)) }};
   }}
-  function changed() {{
-    var n = list.length || 1, k = ((idx % n) + n) % n;
-    if (k !== lastN) {{ lastN = k; decorate(); }}
-  }}
-  function go(k) {{ idx += k; tgt = -idx * step; changed(); }}
-  function frame() {{
-    cur += (tgt - cur) * (calm ? 1 : .14);
-    spin.style.transform = 'translateZ(' + (-R) + 'px) rotateY(' + cur + 'deg)';
-    [].forEach.call(spin.children, function (it, i) {{
-      var a = ((i * step + cur) % 360 + 540) % 360 - 180, cs = Math.cos(a * Math.PI / 180), c = it.firstChild;
-      c.style.setProperty('--o', cs < .02 ? 0 : (.35 + .65 * cs).toFixed(2)); c.style.pointerEvents = cs < .02 ? 'none' : 'auto';
+  function off(i) {{ var d = i - pos.x; if (loop) d = ((d + n / 2) % n + n) % n - n / 2; return d; }}
+  function draw() {{
+    cards.forEach(function (c, i) {{
+      var d = off(i), p = pose(d), near = Math.max(0, 1 - Math.abs(d) * 1.6);
+      c.el.style.transform = 'translate3d(' + p.x.toFixed(2) + 'px,' + (p.y - lift.x * near * 8).toFixed(2) + 'px,' + (p.z + lift.x * near * 26).toFixed(2) + 'px) rotateZ(' + p.rz.toFixed(3) + 'deg) rotateY(' + (ty.x * near).toFixed(3) + 'deg) rotateX(' + (tx.x * near).toFixed(3) + 'deg)';
+      var z = 100 - Math.round(Math.abs(d) * 10);
+      if (z !== c.z) c.el.style.zIndex = c.z = z;
+      c.s.style.opacity = p.sh.toFixed(3);
+      if (p.o !== c.o) {{ c.o = p.o; c.kids.forEach(function (k) {{ k.style.opacity = p.o; }}); c.el.style.visibility = p.o < .01 ? 'hidden' : ''; }}
+      if (p.o < 1) c.s.style.opacity = (p.sh * p.o).toFixed(3);
     }});
-    requestAnimationFrame(frame);
   }}
-  window.ringBuild(null); frame();
+  function frame(now) {{
+    var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+    var busy = [pos, tx, ty, lift].map(function (s) {{ return s.step(dt); }}).some(Boolean);
+    draw();
+    if (Math.abs(pos.t - pos.x) < .06 && !drag && Math.round(pos.t) !== shown) {{ shown = Math.round(pos.t); decorate(); }}
+    raf = busy || drag ? requestAnimationFrame(frame) : 0;
+  }}
+  function wake() {{ if (!raf) {{ last = performance.now(); raf = requestAnimationFrame(frame); }} }}
+  function clamp(t) {{ return loop ? t : Math.max(0, Math.min(n - 1, t)); }}
+  function go(k) {{ pos.t = clamp(Math.round(pos.t) + k); wake(); }}
+
+  /* bieu tuong: chi doi khi the da dung han */
+  var ICONS = __ICONS__, lastSet = [];
+  // 10 vi tri co dinh (% cua vong): 5 ben trai, 5 ben phai doi xung, nam ngoai pham vi bo bai.
+  var SLOTS = [[8.4,20],[10.8,35],[8.4,50],[10.8,65],[8.4,80],[91.6,20],[89.2,35],[91.6,50],[89.2,65],[91.6,80]], box = document.getElementById('deco');
+  box.innerHTML = SLOTS.map(function (s, j) {{ var z = [32, 40, 48][j % 3]; return '<img class="di" alt="" style="width:' + z + 'px;left:' + s[0] + '%;top:' + s[1] + '%;margin:-' + z / 2 + 'px 0 0 -' + z / 2 + 'px">'; }}).join('');
+  function decorate() {{
+    var pool = ICONS.map(function (_, i) {{ return i; }}).filter(function (i) {{ return lastSet.indexOf(i) < 0; }}).sort(function () {{ return Math.random() - .5; }});
+    lastSet = pool.slice(0, 10);
+    [].forEach.call(box.children, function (im, j) {{
+      var rot = 'rotate(' + Math.round(Math.random() * 30 - 15) + 'deg)', src = ICONS[lastSet[j]];
+      if (calm || !im.src) {{ im.src = src; im.style.transform = rot; return; }}
+      im.animate([{{ transform: im.style.transform, opacity: 1 }}, {{ transform: im.style.transform + ' scale(.6)', opacity: 0 }}], {{ duration: 160, delay: j * 22, easing: 'ease-in', fill: 'both' }}).onfinish = function () {{
+        this.cancel(); im.src = src; im.style.transform = rot;
+        im.animate([{{ transform: rot + ' scale(.6)', opacity: 0 }}, {{ transform: rot, opacity: 1 }}], {{ duration: 420, easing: 'cubic-bezier(.2,.9,.25,1.15)' }});
+      }};
+    }});
+  }}
+
   document.getElementById('rprev').onclick = function () {{ go(-1); }};
   document.getElementById('rnext').onclick = function () {{ go(1); }};
-  ring.addEventListener('pointerdown', function (e) {{ if (e.target.closest('.rnav')) return; drag = {{ x: e.clientX, t: tgt }}; moved = 0; }});
-  addEventListener('pointermove', function (e) {{ if (!drag) return; var dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx)); tgt = drag.t + dx * .35; }});
-  addEventListener('pointerup', function () {{ if (!drag) return; idx = Math.round(-tgt / step); tgt = -idx * step; drag = null; changed(); }});
-  ring.addEventListener('click', function (e) {{
-    var a = e.target.closest('.rc');
-    if (moved > 6) {{ e.preventDefault(); moved = 0; return; }}
-    if (!a) return;
-    var n = list.length, i = +a.dataset.i, diff = ((i - (((idx % n) + n) % n)) % n + n) % n;
-    if (diff > n / 2) diff -= n;
-    if (diff !== 0) {{ e.preventDefault(); go(diff); }}
+  ring.addEventListener('dragstart', function (e) {{ e.preventDefault(); }});
+  ring.addEventListener('pointerdown', function (e) {{
+    if (e.button || e.target.closest('.rnav')) return;
+    drag = {{ id: e.pointerId, x: e.clientX, p: pos.x, h: [[performance.now(), e.clientX]] }}; moved = 0; pos.t = pos.x; pos.v = 0;
   }});
+  function unit() {{ return 150 * Math.min(1, Math.max(.6, W / 900)); }}
+  addEventListener('pointermove', function (e) {{
+    if (drag && e.pointerId === drag.id) {{
+      var dx = e.clientX - drag.x; moved = Math.max(moved, Math.abs(dx));
+      var q = drag.p - dx / unit(), k = clamp(q); q = k + (q - k) * .3;
+      pos.x = pos.t = q; pos.v = 0;
+      drag.h.push([performance.now(), e.clientX]); if (drag.h.length > 6) drag.h.shift();
+      tx.t = ty.t = lift.t = 0; wake(); return;
+    }}
+    if (e.pointerType !== 'mouse') return;
+    var r = ring.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / 145, y = (e.clientY - r.top - r.height / 2) / 120, on = Math.abs(x) < 1 && Math.abs(y) < 1;
+    if (!on && !lift.t) return;
+    ty.t = on ? x * 7 : 0; tx.t = on ? -y * 6 : 0; lift.t = on ? 1 : 0; wake();
+  }}, {{ passive: true }});
+  function up(e) {{
+    if (!drag || e.pointerId !== drag.id) return;
+    var h = drag.h, a = h[0], b = h[h.length - 1], fresh = performance.now() - b[0] < 80, v = fresh && b[0] > a[0] ? -(b[1] - a[1]) / (b[0] - a[0]) * 1000 / unit() : 0;
+    drag = null; if (moved <= 6) v = 0;
+    v = Math.max(-14, Math.min(14, v));
+    pos.t = clamp(Math.round(pos.x + v * .16)); pos.v = v; wake();
+  }}
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  ring.addEventListener('click', function (e) {{
+    var a = e.target.closest('.rc'); if (!a) return;
+    if (moved > 6 && e.detail) {{ e.preventDefault(); moved = 0; return; }}
+    var i = +a.dataset.i, d = i - Math.round(pos.t); if (loop) d = ((d + n / 2) % n + n) % n - n / 2;
+    if (d) {{ e.preventDefault(); go(d); }}
+  }});
+  var wt = 0;
+  ring.addEventListener('wheel', function (e) {{
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); pos.t = clamp(pos.t + e.deltaX / unit() * .7); wake();
+    clearTimeout(wt); wt = setTimeout(function () {{ pos.t = Math.round(pos.t); wake(); }}, 110);
+  }}, {{ passive: false }});
+
+  /* the trong luoi: do vi tri mot lan luc chuot vao, nghieng va nhac len bang lo xo */
+  var live = [];
+  function gridFrame(now) {{
+    var dt = Math.min(.05, (now - gridFrame.t) / 1000 || .016); gridFrame.t = now;
+    live = live.filter(function (g) {{
+      var b = [g.a, g.b, g.l].map(function (s) {{ return s.step(dt); }}).some(Boolean);
+      g.el.style.transform = b || g.l.t ? 'perspective(900px) translate3d(0,' + (-7 * g.l.x).toFixed(2) + 'px,0) rotateX(' + g.a.x.toFixed(3) + 'deg) rotateY(' + g.b.x.toFixed(3) + 'deg)' : '';
+      if (!b) g.on = false; return b;
+    }});
+    gridFrame.r = live.length ? requestAnimationFrame(gridFrame) : 0;
+  }}
+  function run(g) {{ if (!g.on) {{ g.on = true; live.push(g); }} if (!gridFrame.r) {{ gridFrame.t = performance.now(); gridFrame.r = requestAnimationFrame(gridFrame); }} }}
+  [].forEach.call(document.querySelectorAll('.card:not(.soon)'), function (el) {{
+    var g = {{ el: el, a: new Spring(0, 150, .8), b: new Spring(0, 150, .8), l: new Spring(0, 190, .62), on: false }}, r = null;
+    el.addEventListener('pointerenter', function (e) {{ if (calm || e.pointerType !== 'mouse') return; if (!r || !g.on) {{ var q = el.getBoundingClientRect(); r = {{ x: q.left + scrollX, y: q.top + scrollY, w: q.width, h: q.height }}; }} g.l.t = 1; run(g); }});
+    el.addEventListener('pointermove', function (e) {{
+      if (!r || !g.l.t) return;
+      g.b.t = Math.max(-.5, Math.min(.5, (e.pageX - r.x) / r.w - .5)) * 9; g.a.t = -Math.max(-.5, Math.min(.5, (e.pageY - r.y) / r.h - .5)) * 8; run(g);
+    }}, {{ passive: true }});
+    el.addEventListener('pointerleave', function () {{ g.l.t = g.a.t = g.b.t = 0; run(g); }});
+  }});
+
+  spin.addEventListener('focusin', function (e) {{
+    var a = e.target.closest('.rc'); if (!a || !a.matches(':focus-visible')) return;
+    var d = off(+a.dataset.i) + pos.x - Math.round(pos.t); go(Math.round(loop ? ((d + n / 2) % n + n) % n - n / 2 : d));
+  }});
+  addEventListener('resize', function () {{ W = ring.clientWidth; draw(); }});
+  window.ringBuild(null);
 }})();
 """
-# Newest first, but the Dola Work intro is pinned to the centre (first) slot.
-PIN = "S9XZwp1D2iGKJrkwY44ctdxnnLb"
-_ring = sorted(all_docs, key=lambda d: (d["token"] != PIN, "".join(chr(255 - ord(c)) for c in d.get("created", ""))))
+# Same order as the sections: Dola Work intro in the centre slot, other Dola docs, then newest first.
+_ring = sorted(all_docs, key=doc_order, reverse=True)
 RING_JSON = json.dumps(
     [{"t": d["title"], "d": d["desc"], "u": WIKI + d["token"], "tp": d.get("topics", []),
       "m": d["minutes"], "l": d["level"], "lv": LEVEL.get(d["level"], "lv1")} for d in _ring],
@@ -846,7 +915,7 @@ ICON_JSON = json.dumps([_png("emoji-src/" + pathlib.Path(p).name) for p in sorte
 D_RING = f"""<div class="ring-gap"></div>
 <div class="ring" id="ring"><div class="deco" id="deco"></div><div class="spin" id="spin"></div>
 <button type="button" class="rnav l" id="rprev" aria-label="Thẻ trước">‹</button><button type="button" class="rnav r" id="rnext" aria-label="Thẻ sau">›</button></div>
-<p class="ring-hint">Kéo để xoay · bấm thẻ bên cạnh để đưa ra trước · bấm thẻ chính để mở tài liệu. Các bài đầy đủ nằm bên dưới.</p>"""
+<p class="ring-hint">Kéo để lật bài · bấm thẻ bên cạnh để đưa ra trước · bấm thẻ chính để mở tài liệu. Các bài đầy đủ nằm bên dưới.</p>"""
 
 HTML = HTML.replace(f'<div class="topics" role="group" aria-label="Lọc theo chủ đề">{topic_tabs}</div>', D_RING, 1)
 HTML = HTML.replace("</style>", D_CSS.replace("{{", "{").replace("}}", "}") + "</style>", 1)
