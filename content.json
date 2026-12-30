@@ -8,11 +8,11 @@
     "featured": [
       "S9XZwp1D2iGKJrkwY44ctdxnnLb",
       "WGgzwj3deiBwGZka2Kic4TH6nMf",
-      "LiYEwEkA9iGpKGkNyhtcxGDRnYb",
+      "ZMpkwYvW9i1BI2kKoOGcgajkned",
       "MupcwDh8ui0QzOkBWFNcOyM4nid",
       "NVMcwlj41i6MIlkJQFycxi21nRb",
       "FriRwryWBiaCoHkAAuYc4wQ0nDe",
-      "GeJvwhP1oizPOKkUPaicJMgtnGc",
+      "Y11Zw7JKrirWlskMBxacjSRwnxb",
       "KDsOw2moYiGPMLkkwx5cBA0Fndg"
     ]
   },
@@ -56,18 +56,17 @@
           ]
         },
         {
-          "token": "LiYEwEkA9iGpKGkNyhtcxGDRnYb",
-          "title": "Dola đã sẵn sàng cho doanh nghiệp",
-          "desc": "Bản tiếng Việt của bài \"Dola is Now Ready for Business\": Dola làm việc trên ngữ cảnh đã kết nối của đội, tạo tài liệu, báo cáo, video với Seedance, hình ảnh với Seedream, website tương tác, bảng tính, và AI nằm trong ranh giới bảo mật của doanh nghiệp.",
+          "token": "ZMpkwYvW9i1BI2kKoOGcgajkned",
+          "title": "Giới thiệu về Dola",
+          "desc": "Dola là gì, xử lý một tác vụ ra sao và giúp được gì qua Ask, Create, Build, Operate. Có câu lệnh mẫu và phần bảo mật.",
           "audience": [
-            "enduser",
-            "trienkhai"
+            "enduser"
           ],
           "level": "Cơ bản",
           "lang": "VI",
-          "minutes": 5,
+          "minutes": 8,
           "shared": true,
-          "created": "2026-12-04",
+          "created": "2026-12-30",
           "products": [
             "dola"
           ]
@@ -105,12 +104,12 @@
       ]
     },
     {
-      "id": "bat-dau",
-      "icon": "🚀",
-      "name": "Bắt đầu sử dụng",
+      "id": "dola-bat-dau",
+      "product": "dola",
+      "name": "Bắt đầu với Dola",
       "template": "grid",
-      "tint": true,
-      "lead": "Bộ tài liệu giao cho người dùng mới trong tuần đầu làm quen với Lark và Dola.",
+      "keep_order": true,
+      "lead": "Làm quen với Dola: giới thiệu, cách mở, đăng nhập và tác vụ đầu tiên.",
       "docs": [
         {
           "token": "S9XZwp1D2iGKJrkwY44ctdxnnLb",
@@ -130,9 +129,9 @@
           ]
         },
         {
-          "token": "AhdCwqXlwiXC85kFb8OcpR1Gn9c",
-          "title": "Tải xuống và đăng nhập Lark",
-          "desc": "Cài đặt trên từng nền tảng, bốn cách đăng nhập gồm email, số điện thoại, quét QR và SSO, cách thêm nhiều tài khoản và đăng xuất.",
+          "token": "Y11Zw7JKrirWlskMBxacjSRwnxb",
+          "title": "Mở Dola",
+          "desc": "Các cách mở Dola: ứng dụng, web hoặc ngay trong Lark, và khác nhau thế nào.",
           "audience": [
             "enduser"
           ],
@@ -140,189 +139,578 @@
           "lang": "VI",
           "minutes": 3,
           "shared": true,
-          "created": "2026-06-03",
+          "created": "2026-12-30",
           "products": [
-            "lark"
-          ]
-        },
-        {
-          "token": "NLXcwhNSBivJQvkq3fscrd9dnXj",
-          "title": "Tải Lark 8.7.x",
-          "desc": "Link tải bản Lark 8.7.x cho Android, iOS, Windows và Mac kèm thời điểm phát hành từng bản. Phiên bản cần có để dùng Dola trong Lark.",
-          "audience": [
-            "enduser",
-            "admin"
-          ],
-          "level": "Cơ bản",
-          "lang": "EN",
-          "minutes": 1,
-          "shared": true,
-          "created": "2026-11-17",
-          "products": [
-            "lark",
             "dola"
           ]
         },
         {
-          "token": "SDEBw7SqdiEN4dkpfHHclVjKnAO",
-          "title": "Lark Favorite Tips and Tricks 2.0",
-          "desc": "Tuyển tập mẹo theo từng khối tính năng: chat, lịch, họp, tài liệu. Mỗi khối gói trong 10 phút, hợp để làm nội dung buổi training nhập môn cho khách.",
+          "token": "BCdgwLmLHi9CX7kwuKAcXfsGnne",
+          "title": "Bắt đầu với tác vụ trong Dola",
+          "desc": "Bốn tác vụ mẫu ở chế độ Work: sắp xếp tệp, phân tích bảng tính, tạo bài thuyết trình, nghiên cứu chủ đề.",
           "audience": [
             "enduser"
           ],
           "level": "Cơ bản",
           "lang": "VI",
-          "minutes": 10,
+          "minutes": 5,
           "shared": true,
-          "created": "2025-08-28",
+          "created": "2026-12-30",
           "products": [
-            "lark"
+            "dola"
           ]
         },
         {
-          "token": "COHkwW7xviUiIhkBrtzcD2upnOg",
-          "title": "Lark Wiki",
-          "desc": "Cách dựng không gian tri thức: tạo space, xây cấu trúc trang cha và trang con, phân quyền theo space và theo vai trò. Nền tảng để khách tự xây thư viện nội bộ của họ.",
+          "token": "SaFfw1eCDinnJ3ky2slcBwT1nXc",
+          "title": "Đăng nhập và quản lý tài khoản",
+          "desc": "Đăng nhập, thêm, chuyển và đăng xuất tài khoản trong ứng dụng Dola.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 3,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "Ux8mwTJ72ieMiykeLW8cGhIkntg",
+          "title": "Đăng ký tài khoản nhóm hoặc doanh nghiệp",
+          "desc": "Tạo nhóm hoặc doanh nghiệp mới, hay tham gia bằng email, SMS, liên kết, mã mời, mã QR.",
           "audience": [
             "enduser",
             "admin"
           ],
           "level": "Cơ bản",
           "lang": "VI",
-          "minutes": 10,
+          "minutes": 6,
           "shared": true,
-          "created": "2026-06-03",
+          "created": "2026-12-30",
           "products": [
-            "lark"
+            "dola"
           ]
         },
         {
-          "token": "QQTMwLKj9iUrIAk3nHPcv6rJnke",
-          "title": "Workplace trên Lark",
-          "desc": "Tổng quan Workplace, cách gắn link Base và biểu đồ Dashboard vào trang chủ, cấu hình hiển thị ứng dụng, huy hiệu thông báo. Có hướng dẫn năm bước dựng Custom Workplace bằng Workplace Builder.",
+          "token": "AP0cwk85niR2vckoqY5c2EQGnSF",
+          "title": "Câu hỏi thường gặp về Dola",
+          "desc": "Hỏi đáp ngắn về Dola, gồm loại tổ chức phù hợp để dùng.",
           "audience": [
-            "admin"
+            "enduser"
           ],
-          "level": "Trung cấp",
+          "level": "Cơ bản",
           "lang": "VI",
-          "minutes": 30,
+          "minutes": 1,
           "shared": true,
-          "created": "2025-10-09",
+          "created": "2026-12-30",
           "products": [
-            "lark"
+            "dola"
           ]
         }
       ],
-      "keep_order": true
+      "tint": true
     },
     {
-      "id": "quy-trinh",
-      "icon": "✅",
-      "name": "Quy trình và mục tiêu",
+      "id": "dola-su-dung",
+      "product": "dola",
+      "name": "Sử dụng Dola",
       "template": "grid",
-      "tint": false,
-      "lead": "Hai module hay được đưa vào giai đoạn hai của dự án triển khai.",
+      "keep_order": true,
+      "lead": "Trò chuyện, Skills, tác vụ định kỳ và Thư viện.",
       "docs": [
         {
-          "token": "FriRwryWBiaCoHkAAuYc4wQ0nDe",
-          "title": "Lark OKR",
-          "desc": "OKR khác KPI ở đâu, chu kỳ OKR, nguyên tắc viết Objective và Key Result, rồi từng bước thao tác trên app OKR. Phần sau có OKR mẫu theo vai trò (CEO, Marketing, Sales, HR, R&D) và các lỗi hay gặp khi viết OKR.",
-          "audience": [
-            "enduser",
-            "admin"
-          ],
-          "level": "Trung cấp",
-          "lang": "VI",
-          "minutes": 40,
-          "shared": true,
-          "created": "2026-08-10",
-          "products": [
-            "lark"
-          ]
-        },
-        {
-          "token": "S7XQwykI5iEfJpkWj6ScwgU2noc",
-          "title": "Phê duyệt (Approval)",
-          "desc": "Từ khái niệm và vai trò cho tới thao tác của quản trị viên: tạo phiếu, thiết kế biểu mẫu, thiết kế luồng duyệt và các tuỳ chọn nâng cao. Đủ để dựng quy trình duyệt đầu tiên cho khách.",
-          "audience": [
-            "admin"
-          ],
-          "level": "Trung cấp",
-          "lang": "VI",
-          "minutes": 20,
-          "shared": true,
-          "created": "2025-10-09",
-          "products": [
-            "lark"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "base",
-      "icon": "🧱",
-      "name": "Lark Base",
-      "template": "grid",
-      "tint": true,
-      "lead": "Lộ trình từ hiểu cấu trúc dữ liệu tới đóng gói thành ứng dụng cho người dùng cuối.",
-      "docs": [
-        {
-          "token": "YNHTwGkrSislU6kkspacKr7cneh",
-          "title": "Base App",
-          "desc": "Khác biệt giữa Base và Base App, ba tình huống mẫu là quản lý doanh nghiệp, quản lý sự kiện và CRM, rồi năm bước dựng app từ logic cấu trúc tới tuỳ chỉnh giao diện.",
-          "audience": [
-            "trienkhai"
-          ],
-          "level": "Nâng cao",
-          "lang": "VI",
-          "minutes": 17,
-          "shared": true,
-          "created": "2026-06-26",
-          "products": [
-            "lark"
-          ]
-        },
-        {
-          "token": "LPGjw4PYui3egRkisvjcUnypnYf",
-          "title": "Base Extensions",
-          "desc": "Tiện ích mở rộng cho bảng và cho dashboard: các loại thông dụng, cách thêm và quản lý, kèm phần thực hành với DocuGenius là tiện ích trả phí.",
-          "audience": [
-            "trienkhai"
-          ],
-          "level": "Nâng cao",
-          "lang": "VI",
-          "minutes": 15,
-          "shared": true,
-          "created": "2025-05-20",
-          "products": [
-            "lark"
-          ]
-        },
-        {
-          "token": "MupcwDh8ui0QzOkBWFNcOyM4nid",
-          "title": "Nhập môn Lark Base",
-          "desc": "Field và row, sáu kiểu view gồm lưới, kanban, gantt, gallery, lịch và biểu mẫu, cách nhóm lọc sắp xếp, cùng các loại biểu đồ trên dashboard. Bắt đầu từ đây trước khi đụng Base App.",
+          "token": "WxY5w5A1yirIDkk76LIcWHFUnTf",
+          "title": "Tạo và quản lý cuộc trò chuyện",
+          "desc": "Phân biệt chế độ Chat và Work, tạo và nhóm cuộc trò chuyện, chuyển tiếp tin nhắn giữa Dola và Lark.",
           "audience": [
             "enduser"
           ],
           "level": "Cơ bản",
           "lang": "VI",
-          "minutes": 20,
+          "minutes": 7,
           "shared": true,
-          "created": "2025-05-19",
+          "created": "2026-12-30",
           "products": [
-            "lark"
+            "dola"
+          ]
+        },
+        {
+          "token": "MRsDwxhWgii7tBkXxw7ceIMHnue",
+          "title": "Sử dụng Skills",
+          "desc": "Skills là gì, cách cài Skill chính thức, tạo Skill riêng và dùng trong tác vụ.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Trung cấp",
+          "lang": "VI",
+          "minutes": 4,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "R6kVw7N1Miu6LLkgY0PcJjQsnsc",
+          "title": "Sử dụng tác vụ định kỳ",
+          "desc": "Tạo, cấu hình và quản lý tác vụ chạy tự động theo lịch.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Trung cấp",
+          "lang": "VI",
+          "minutes": 4,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "DO4mwGtGbiNPxWkldUXcTrF4nad",
+          "title": "Sử dụng thẻ",
+          "desc": "Mở sản phẩm bàn giao, trang web, tệp và terminal trong các thẻ cạnh cuộc trò chuyện trên máy tính.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 2,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "NfLbwRoopi9lbQkrXSIcLYg3nJh",
+          "title": "Tạo tệp hoặc thư mục trong Thư viện",
+          "desc": "Tạo Docs, Sheets, Slides và thư mục trong Thư viện Dola.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 2,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "REoPwa0i6iv1jskqMrucsnE1nyh",
+          "title": "Tải lên hoặc nhập tệp vào Thư viện",
+          "desc": "Tải tệp, thư mục lên Thư viện hoặc nhập thành tài liệu trực tuyến, tạm dừng và dừng quá trình tải.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 3,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "HOgmwy0xYise1Gkzue1cOQIondg",
+          "title": "Quản lý tệp và thư mục trong Thư viện",
+          "desc": "Xem, di chuyển, chia sẻ, xóa tệp trong Thư viện và hỏi Dola về tệp.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 4,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "BqEWwOavpiyLVakujslcdn4gn9d",
+          "title": "Kiến thức doanh nghiệp và cộng tác",
+          "desc": "Để Dola tra cứu tin nhắn, tài liệu, wiki mà bạn có quyền xem, và dùng các khả năng cộng tác.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Trung cấp",
+          "lang": "VI",
+          "minutes": 3,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
           ]
         }
-      ]
+      ],
+      "tint": false
     },
     {
-      "id": "tinh-nang-dola",
-      "name": "Làm việc với Dola",
+      "id": "dola-thuong-mai",
+      "product": "dola",
+      "name": "Gói và credit",
       "template": "grid",
-      "tint": false,
       "keep_order": true,
-      "lead": "Kết nối Dola với công cụ đang dùng và giới thiệu Dola cho khách hàng.",
+      "lead": "Gói Dola, credit, đơn hàng và hóa đơn.",
+      "docs": [
+        {
+          "token": "YjrQwv3wciYehXkOO8Nc25lznuf",
+          "title": "Tổng quan các gói Dola Team và Enterprise",
+          "desc": "So sánh gói Team và Enterprise, có hoặc không kèm Lark, cách chọn và mua gói.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 5,
+          "shared": false,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "Mz46w2KiTiGG3okg4XBckKUvnzh",
+          "title": "Quyền lợi các gói Dola Team và Enterprise",
+          "desc": "Bảng quyền lợi chi tiết của bốn gói tổ chức.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Trung cấp",
+          "lang": "VI",
+          "minutes": 12,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "ZnfBwEN1ViMbQakqa4pcEeyBnVk",
+          "title": "Cách sử dụng credit trong gói Team và Enterprise",
+          "desc": "Credit là gì, nhận từ đâu và bị trừ theo quy tắc nào.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Trung cấp",
+          "lang": "VI",
+          "minutes": 3,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "Umr5wAydeiw70NkUxo7cVapOnTh",
+          "title": "Đăng ký gói Dola Team",
+          "desc": "Mua gói Dola Team, gán chỗ, mua thêm chỗ và gia hạn.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Trung cấp",
+          "lang": "VI",
+          "minutes": 5,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "Zk2qwjm8MiKrX9kV0J2cT2MHnPd",
+          "title": "Mua thêm credit",
+          "desc": "Mua thêm credit cho gói Team trong Admin Console và xem mức đã dùng.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 2,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "GfWswQ0NPiGOiJkrMV4cw4eGnag",
+          "title": "Quản lý đơn hàng và hóa đơn Dola Team",
+          "desc": "Xem đơn hàng, xem và tải hóa đơn Dola Team.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 3,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "BPtRwFn6gigzw9kJB23cpr9Insc",
+          "title": "Đăng ký gói Dola cá nhân",
+          "desc": "Mua, quản lý gói cá nhân và xem mức sử dụng. Tính năng đang beta, chưa mở đăng ký.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 3,
+          "shared": true,
+          "created": "2026-12-30",
+          "products": [
+            "dola"
+          ]
+        }
+      ],
+      "tint": true
+    },
+    {
+      "id": "dola-quan-tri",
+      "product": "dola",
+      "name": "Thiết lập quản trị viên",
+      "template": "grid",
+      "keep_order": true,
+      "lead": "Cấu hình Dola cho tổ chức trong Admin Console.",
+      "subgroups": [
+        {
+          "name": "Thiết lập và credit",
+          "docs": [
+            {
+              "token": "Hf3YwJcB4iISAHkXxfqc9suTnmf",
+              "title": "Hướng dẫn nhanh Admin Console",
+              "desc": "Thiết lập ban đầu: thông tin tổ chức, phòng ban, thành viên, vai trò quản trị, bảo mật.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Cơ bản",
+              "lang": "VI",
+              "minutes": 4,
+              "shared": false,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "FLFRwV7THioa7ikQ087cv1BynEc",
+              "title": "Quản lý mô hình Dola",
+              "desc": "Bật tắt mô hình AI và phân quyền dùng theo nhà phát triển hoặc từng mô hình.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 3,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "Rg0lwZfZciIJdWkiJyAcAcganSc",
+              "title": "Tên miền và IP cần mở trên tường lửa",
+              "desc": "Danh sách tên miền và IP cần cho phép để dùng ứng dụng Dola và Dola trong Lark.",
+              "audience": [
+                "admin",
+                "trienkhai"
+              ],
+              "level": "Nâng cao",
+              "lang": "VI",
+              "minutes": 1,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "TJkZwr4btidJWrkbkhIcHDnLnXg",
+              "title": "Xem mức sử dụng credit",
+              "desc": "Theo dõi credit của tổ chức: tổng quan, theo thành viên, theo phòng ban và nhật ký.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 6,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "AKuIwxgY2ii825kPZ8zcDbaanN9",
+              "title": "Thiết lập giới hạn sử dụng credit",
+              "desc": "Gán hạn mức credit cho thành viên và kiểm tra quy tắc hạn mức.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 5,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Plugin và Skill",
+          "docs": [
+            {
+              "token": "HKPUwtmTkiR0DPkLu75cCBqjnpb",
+              "title": "Quản lý plugin trên cửa hàng",
+              "desc": "Xem và quản lý plugin chính thức trên cửa hàng Dola. Tính năng thử nghiệm.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 2,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "IaBTwF0M5iTtQmkZUXGcTLoBnlh",
+              "title": "Cấu hình plugin được đề xuất",
+              "desc": "Đặt danh sách plugin đề xuất theo thành viên, bộ phận hoặc nhóm. Tính năng thử nghiệm.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 2,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "BwEwwNlQTirTBIk9zyYcEs7hn0d",
+              "title": "Phê duyệt plugin tùy chỉnh",
+              "desc": "Duyệt plugin tùy chỉnh và đặt quy tắc miễn duyệt. Tính năng thử nghiệm.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 3,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "VBqJw8OVEicA5CkgPs3cCYgrnBh",
+              "title": "Quản lý plugin tùy chỉnh",
+              "desc": "Xem và quản lý plugin tùy chỉnh đã xuất bản trong tổ chức. Tính năng thử nghiệm.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 2,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "W5OwwFUmlid8uckK3D3c7B26nQf",
+              "title": "Quản lý Skill trên cửa hàng",
+              "desc": "Xem và quản lý Skill chính thức trên cửa hàng Dola. Tính năng thử nghiệm.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 2,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "Y4HHwC5bFiG2OhktFUBcUlWDnif",
+              "title": "Cấu hình Skill được đề xuất",
+              "desc": "Đặt danh sách Skill đề xuất theo thành viên, bộ phận hoặc nhóm. Tính năng thử nghiệm.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 2,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "PGGSwQSVLiQAf1kZ4Lrcq5Cpntd",
+              "title": "Phê duyệt Skill tùy chỉnh",
+              "desc": "Duyệt Skill tùy chỉnh và đặt quy tắc miễn duyệt. Tính năng thử nghiệm.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 3,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            },
+            {
+              "token": "PLv4wjYDfiZdtwkqU9XcQ2UMnuf",
+              "title": "Quản lý Skill tùy chỉnh",
+              "desc": "Xem và quản lý Skill tùy chỉnh đã xuất bản trong tổ chức. Tính năng thử nghiệm.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 2,
+              "shared": true,
+              "created": "2026-12-30",
+              "products": [
+                "dola"
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": false
+    },
+    {
+      "id": "dola-tich-hop",
+      "product": "dola",
+      "name": "Tích hợp và ứng dụng mẫu",
+      "template": "grid",
+      "keep_order": true,
+      "lead": "Kết nối Dola với công cụ đang dùng và ví dụ ứng dụng.",
       "docs": [
         {
           "token": "NVMcwlj41i6MIlkJQFycxi21nRb",
@@ -343,8 +731,8 @@
         },
         {
           "token": "Or9NwxJf4ilihfkeHwIcAXWvnTg",
-          "title": "Bộ slide giới thiệu Dola cho khách hàng",
-          "desc": "Slide HTML giới thiệu Dola, dùng để trình bày trong buổi gặp hoặc gửi kèm sau buổi demo.",
+          "title": "Một số ứng dụng cụ thể của Dola",
+          "desc": "File HTML của Steve Li minh họa các ứng dụng của Dola, dùng để trình bày trong buổi gặp hoặc gửi kèm sau demo.",
           "audience": [
             "trienkhai"
           ],
@@ -358,53 +746,198 @@
             "dola"
           ]
         }
-      ]
+      ],
+      "tint": true
     },
     {
-      "id": "ai",
-      "icon": "🤖",
-      "name": "AI trong Lark",
+      "id": "bat-dau",
+      "product": "lark",
+      "name": "Giới thiệu và onboarding",
       "template": "grid",
-      "tint": true,
-      "lead": "Năng lực AI có sẵn của Lark và các giải pháp AI bên thứ ba cắm vào Base.",
+      "keep_order": true,
+      "lead": "Tài liệu cho người mới làm quen với Lark.",
+      "docs": [
+        {
+          "token": "QQTMwLKj9iUrIAk3nHPcv6rJnke",
+          "title": "Workplace trên Lark",
+          "desc": "Tổng quan Workplace, cách gắn link Base và biểu đồ Dashboard vào trang chủ, cấu hình hiển thị ứng dụng, huy hiệu thông báo. Có hướng dẫn năm bước dựng Custom Workplace bằng Workplace Builder.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Trung cấp",
+          "lang": "VI",
+          "minutes": 30,
+          "shared": true,
+          "created": "2025-10-09",
+          "products": [
+            "lark"
+          ]
+        },
+        {
+          "token": "AhdCwqXlwiXC85kFb8OcpR1Gn9c",
+          "title": "Tải xuống và đăng nhập Lark",
+          "desc": "Cài đặt trên từng nền tảng, bốn cách đăng nhập gồm email, số điện thoại, quét QR và SSO, cách thêm nhiều tài khoản và đăng xuất.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 3,
+          "shared": true,
+          "created": "2026-06-03",
+          "products": [
+            "lark"
+          ]
+        }
+      ],
+      "tint": false
+    },
+    {
+      "id": "tinh-nang",
+      "product": "lark",
+      "name": "Hướng dẫn các tính năng",
+      "template": "grid",
+      "keep_order": true,
+      "lead": "Mẹo dùng Lark, phê duyệt, Wiki, OKR và Base.",
       "subgroups": [
         {
-          "name": "AI gốc của Lark",
+          "name": "Cộng tác và quy trình",
           "docs": [
             {
-              "token": "KDsOw2moYiGPMLkkwx5cBA0Fndg",
-              "title": "Lark Knowledge AI (bản đầy đủ)",
-              "desc": "Bản tiếng Việt đầy đủ, có video demo và ảnh chụp từng tình huống hỏi đáp, bảng nguồn dữ liệu được hỗ trợ và giới hạn của từng loại. Dùng khi cần trình bày chi tiết cho khách.",
+              "token": "SDEBw7SqdiEN4dkpfHHclVjKnAO",
+              "title": "Lark Favorite Tips and Tricks 2.0",
+              "desc": "Tuyển tập mẹo theo từng khối tính năng: chat, lịch, họp, tài liệu. Mỗi khối gói trong 10 phút, hợp để làm nội dung buổi training nhập môn cho khách.",
               "audience": [
-                "enduser",
-                "trienkhai"
+                "enduser"
               ],
               "level": "Cơ bản",
               "lang": "VI",
-              "minutes": 8,
+              "minutes": 10,
               "shared": true,
-              "created": "2026-09-29",
+              "created": "2025-08-28",
               "products": [
                 "lark"
               ]
             },
             {
-              "token": "Kg0jwMF1fiKDbgksds6cp6GfnDh",
-              "title": "Kết nối Claude Code với Lark CLI",
-              "desc": "Hướng dẫn cho người không biết code: dán một câu vào Claude Code, duyệt bằng QR hoặc link, rồi ra lệnh cho Lark bằng tiếng Việt. Khoảng 10 phút, kèm vài câu lệnh mẫu và cách tự viết skill.",
+              "token": "S7XQwykI5iEfJpkWj6ScwgU2noc",
+              "title": "Phê duyệt (Approval)",
+              "desc": "Từ khái niệm và vai trò cho tới thao tác của quản trị viên: tạo phiếu, thiết kế biểu mẫu, thiết kế luồng duyệt và các tuỳ chọn nâng cao. Đủ để dựng quy trình duyệt đầu tiên cho khách.",
+              "audience": [
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 20,
+              "shared": true,
+              "created": "2025-10-09",
+              "products": [
+                "lark"
+              ]
+            },
+            {
+              "token": "COHkwW7xviUiIhkBrtzcD2upnOg",
+              "title": "Lark Wiki",
+              "desc": "Cách dựng không gian tri thức: tạo space, xây cấu trúc trang cha và trang con, phân quyền theo space và theo vai trò. Nền tảng để khách tự xây thư viện nội bộ của họ.",
               "audience": [
                 "enduser",
-                "trienkhai"
+                "admin"
               ],
               "level": "Cơ bản",
               "lang": "VI",
-              "minutes": 6,
+              "minutes": 10,
+              "shared": true,
+              "created": "2026-06-03",
+              "products": [
+                "lark"
+              ]
+            },
+            {
+              "token": "FriRwryWBiaCoHkAAuYc4wQ0nDe",
+              "title": "Lark OKR",
+              "desc": "OKR khác KPI ở đâu, chu kỳ OKR, nguyên tắc viết Objective và Key Result, rồi từng bước thao tác trên app OKR. Phần sau có OKR mẫu theo vai trò (CEO, Marketing, Sales, HR, R&D) và các lỗi hay gặp khi viết OKR.",
+              "audience": [
+                "enduser",
+                "admin"
+              ],
+              "level": "Trung cấp",
+              "lang": "VI",
+              "minutes": 40,
               "shared": true,
               "created": "2026-08-10",
               "products": [
                 "lark"
               ]
+            }
+          ]
+        },
+        {
+          "name": "Lark Base",
+          "docs": [
+            {
+              "token": "YNHTwGkrSislU6kkspacKr7cneh",
+              "title": "Base App",
+              "desc": "Khác biệt giữa Base và Base App, ba tình huống mẫu là quản lý doanh nghiệp, quản lý sự kiện và CRM, rồi năm bước dựng app từ logic cấu trúc tới tuỳ chỉnh giao diện.",
+              "audience": [
+                "trienkhai"
+              ],
+              "level": "Nâng cao",
+              "lang": "VI",
+              "minutes": 17,
+              "shared": true,
+              "created": "2026-06-26",
+              "products": [
+                "lark"
+              ]
             },
+            {
+              "token": "MupcwDh8ui0QzOkBWFNcOyM4nid",
+              "title": "Nhập môn Lark Base",
+              "desc": "Field và row, sáu kiểu view gồm lưới, kanban, gantt, gallery, lịch và biểu mẫu, cách nhóm lọc sắp xếp, cùng các loại biểu đồ trên dashboard. Bắt đầu từ đây trước khi đụng Base App.",
+              "audience": [
+                "enduser"
+              ],
+              "level": "Cơ bản",
+              "lang": "VI",
+              "minutes": 20,
+              "shared": true,
+              "created": "2025-05-19",
+              "products": [
+                "lark"
+              ]
+            },
+            {
+              "token": "LPGjw4PYui3egRkisvjcUnypnYf",
+              "title": "Base Extensions",
+              "desc": "Tiện ích mở rộng cho bảng và cho dashboard: các loại thông dụng, cách thêm và quản lý, kèm phần thực hành với DocuGenius là tiện ích trả phí.",
+              "audience": [
+                "trienkhai"
+              ],
+              "level": "Nâng cao",
+              "lang": "VI",
+              "minutes": 15,
+              "shared": true,
+              "created": "2025-05-20",
+              "products": [
+                "lark"
+              ]
+            }
+          ]
+        }
+      ],
+      "tint": true
+    },
+    {
+      "id": "ai",
+      "product": "lark",
+      "name": "AI trong Lark",
+      "template": "grid",
+      "keep_order": true,
+      "lead": "Năng lực AI của Lark và các giải pháp AI cắm vào Base.",
+      "subgroups": [
+        {
+          "name": "Tổng quan",
+          "docs": [
             {
               "token": "LrV7w3iFfivDs3kzv6OclzWsnDE",
               "title": "Bắt đầu với Lark AI",
@@ -417,23 +950,6 @@
               "minutes": 20,
               "shared": true,
               "created": "2026-07-01",
-              "products": [
-                "lark"
-              ]
-            },
-            {
-              "token": "O8svwzGCcilsAVkg1dhc4iDdnNe",
-              "title": "AnyGen",
-              "desc": "AnyGen là gì, khác gì công cụ AI phổ thông, làm được việc gì, và ba bước bắt đầu nhanh gồm tạo nội dung, chuyển đổi chia sẻ, tái sử dụng thành tri thức.",
-              "audience": [
-                "enduser"
-              ],
-              "level": "Cơ bản",
-              "lang": "VI",
-              "minutes": 9,
-              "shared": true,
-              "created": "2026-03-31",
-              "hidden": true,
               "products": [
                 "lark"
               ]
@@ -455,6 +971,28 @@
               ]
             },
             {
+              "token": "KDsOw2moYiGPMLkkwx5cBA0Fndg",
+              "title": "Lark Knowledge AI (bản đầy đủ)",
+              "desc": "Bản tiếng Việt đầy đủ, có video demo và ảnh chụp từng tình huống hỏi đáp, bảng nguồn dữ liệu được hỗ trợ và giới hạn của từng loại. Dùng khi cần trình bày chi tiết cho khách.",
+              "audience": [
+                "enduser",
+                "trienkhai"
+              ],
+              "level": "Cơ bản",
+              "lang": "VI",
+              "minutes": 8,
+              "shared": true,
+              "created": "2026-09-29",
+              "products": [
+                "lark"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "AI trong Lark Base",
+          "docs": [
+            {
               "token": "A3sDwmobbiiuiFksAEycYkDRnAh",
               "title": "AI trong Lark Base (tổng hợp)",
               "desc": "Tổng quan AI tích hợp sẵn trong Base và bài toán chi phí, rồi chín bước dựng trọn một hệ thống Voice of Customer bằng AI: tóm tắt phản hồi, tạo ticket, gắn nhãn, dịch, sinh mẫu trả lời, dashboard insight.",
@@ -469,24 +1007,19 @@
               "products": [
                 "lark"
               ]
-            }
-          ]
-        },
-        {
-          "name": "AI bên thứ ba trên Base",
-          "docs": [
+            },
             {
-              "token": "Vw4lwlX2fi3iI1kj2gOcv3mGnwh",
-              "title": "XRan: trích xuất dữ liệu đa phương thức",
-              "desc": "Đi xa hơn OCR, đọc hiểu ảnh và tài liệu hỗn hợp. Có video hướng dẫn, hướng dẫn cài đặt, cách tính phí, các ca sử dụng và FAQ.",
+              "token": "HxYbwfeJkiqGpikDNkPcj81NnOb",
+              "title": "Danh mục ứng dụng AI bên thứ ba",
+              "desc": "Bảng so sánh các ứng dụng AI cắm vào Base theo mục tiêu sử dụng, one pager, cách đăng ký dùng thử và chi phí. Vào đây trước rồi mới mở từng giải pháp.",
               "audience": [
                 "trienkhai"
               ],
-              "level": "Nâng cao",
+              "level": "Trung cấp",
               "lang": "VI",
-              "minutes": 15,
+              "minutes": 6,
               "shared": true,
-              "created": "2025-09-08",
+              "created": "2025-09-05",
               "products": [
                 "lark"
               ]
@@ -524,17 +1057,17 @@
               ]
             },
             {
-              "token": "HxYbwfeJkiqGpikDNkPcj81NnOb",
-              "title": "Danh mục ứng dụng AI bên thứ ba",
-              "desc": "Bảng so sánh các ứng dụng AI cắm vào Base theo mục tiêu sử dụng, one pager, cách đăng ký dùng thử và chi phí. Vào đây trước rồi mới mở từng giải pháp.",
+              "token": "Vw4lwlX2fi3iI1kj2gOcv3mGnwh",
+              "title": "XRan: trích xuất dữ liệu đa phương thức",
+              "desc": "Đi xa hơn OCR, đọc hiểu ảnh và tài liệu hỗn hợp. Có video hướng dẫn, hướng dẫn cài đặt, cách tính phí, các ca sử dụng và FAQ.",
               "audience": [
                 "trienkhai"
               ],
-              "level": "Trung cấp",
+              "level": "Nâng cao",
               "lang": "VI",
-              "minutes": 6,
+              "minutes": 15,
               "shared": true,
-              "created": "2025-09-05",
+              "created": "2025-09-08",
               "products": [
                 "lark"
               ]
@@ -557,32 +1090,17 @@
             }
           ]
         }
-      ]
+      ],
+      "tint": false
     },
     {
-      "id": "quan-tri",
-      "icon": "🛡️",
-      "name": "Quản trị và bảo mật",
+      "id": "trien-khai-ai",
+      "product": "lark",
+      "name": "Tài liệu triển khai AI",
       "template": "grid",
-      "tint": false,
-      "lead": "Phần IT và ban lãnh đạo của khách sẽ hỏi: bảo mật, phân quyền, gói và credit. Nên chuẩn bị trước vòng đánh giá.",
+      "keep_order": true,
+      "lead": "Công cụ cho đội triển khai: Lark CLI và Claude Code.",
       "docs": [
-        {
-          "token": "GeJvwhP1oizPOKkUPaicJMgtnGc",
-          "title": "Quản lý gói và credit Dola (Admin)",
-          "desc": "Credit Dola là gì, cách nhận và thứ tự trừ. Kèm từng bước cho quản trị viên: mua gói Dola Team, cấp suất, xem đơn hàng và hóa đơn, theo dõi mức sử dụng và đặt giới hạn credit cho thành viên hoặc phòng ban.",
-          "audience": [
-            "admin"
-          ],
-          "level": "Trung cấp",
-          "lang": "VI",
-          "minutes": 15,
-          "shared": true,
-          "created": "2026-12-23",
-          "products": [
-            "dola"
-          ]
-        },
         {
           "token": "ZV1iweZd0i6fMukaMmJcT5aenOg",
           "title": "Năng lực và bảo mật của Lark CLI",
@@ -601,21 +1119,47 @@
           ]
         },
         {
-          "token": "ODK0wu2e3iIqpwk9gXucsgNDnic",
-          "title": "Personal AI Policy",
-          "desc": "Mẫu chính sách dùng AI cá nhân trong công việc: phân loại mức độ dùng AI, ranh giới thông tin nhạy cảm, kiểm soát chất lượng, minh bạch và checklist tra nhanh. Khách có thể lấy làm khung soạn chính sách nội bộ.",
+          "token": "Kg0jwMF1fiKDbgksds6cp6GfnDh",
+          "title": "Kết nối Claude Code với Lark CLI",
+          "desc": "Hướng dẫn cho người không biết code: dán một câu vào Claude Code, duyệt bằng QR hoặc link, rồi ra lệnh cho Lark bằng tiếng Việt. Khoảng 10 phút, kèm vài câu lệnh mẫu và cách tự viết skill.",
+          "audience": [
+            "enduser",
+            "trienkhai"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 6,
+          "shared": true,
+          "created": "2026-08-10",
+          "products": [
+            "lark"
+          ]
+        }
+      ],
+      "tint": true
+    },
+    {
+      "id": "quan-tri",
+      "product": "lark",
+      "name": "Quản trị và bảo mật",
+      "template": "grid",
+      "keep_order": true,
+      "lead": "Admin Console và quản trị bảo mật cho AI Agent.",
+      "docs": [
+        {
+          "token": "JK3LwhT8kiCD0EkbBBZcaRk4nkg",
+          "title": "Lark Admin Console",
+          "desc": "Tài liệu dài nhất trong thư viện. Các loại quản trị viên, dựng phòng ban và mời thành viên, tạo vai trò quản trị, rồi lần lượt bảo mật, tuân thủ, tuỳ chỉnh thương hiệu và bộ báo cáo sử dụng.",
           "audience": [
             "admin"
           ],
-          "level": "Trung cấp",
-          "lang": "EN",
-          "minutes": 12,
+          "level": "Nâng cao",
+          "lang": "VI",
+          "minutes": 40,
           "shared": true,
-          "kind": "file",
-          "created": "2026-08-01",
+          "created": "2025-05-21",
           "products": [
-            "lark",
-            "dola"
+            "lark"
           ]
         },
         {
@@ -650,29 +1194,14 @@
           "products": [
             "lark"
           ]
-        },
-        {
-          "token": "JK3LwhT8kiCD0EkbBBZcaRk4nkg",
-          "title": "Lark Admin Console",
-          "desc": "Tài liệu dài nhất trong thư viện. Các loại quản trị viên, dựng phòng ban và mời thành viên, tạo vai trò quản trị, rồi lần lượt bảo mật, tuân thủ, tuỳ chỉnh thương hiệu và bộ báo cáo sử dụng.",
-          "audience": [
-            "admin"
-          ],
-          "level": "Nâng cao",
-          "lang": "VI",
-          "minutes": 40,
-          "shared": true,
-          "created": "2025-05-21",
-          "products": [
-            "lark"
-          ]
         }
-      ]
+      ],
+      "tint": false
     },
     {
       "id": "ho-tro",
       "icon": "🛟",
-      "name": "Kiểm tra kỹ thuật và hỗ trợ",
+      "name": "Hỗ trợ và xử lý sự cố",
       "template": "dark",
       "tint": false,
       "lead": "Khi khách gặp sự cố, gửi đúng log ngay từ lần đầu sẽ rút ngắn thời gian xử lý rất nhiều.",
@@ -695,54 +1224,6 @@
         }
       ],
       "docs": [
-        {
-          "token": "ZFQ3wOU7niCYdrkB4jbc3LOFnjh",
-          "title": "AHA Computer Doctor for Mac (English)",
-          "desc": "Bản tiếng Anh của hướng dẫn AHA Doctor: mục đích, link tải bản x86 và arm64, cách chạy chẩn đoán mạng và gửi phản hồi. Dùng khi người dùng hoặc IT của khách cần tài liệu tiếng Anh.",
-          "audience": [
-            "admin"
-          ],
-          "level": "Cơ bản",
-          "lang": "EN",
-          "minutes": 5,
-          "shared": true,
-          "created": "2026-08-31",
-          "products": [
-            "lark"
-          ]
-        },
-        {
-          "token": "TZWqwUpN6igEtPkUhKdcJLjLndh",
-          "title": "AHA Doctor cho Mac",
-          "desc": "Công cụ tự chẩn đoán và sửa các lỗi thường gặp của Lark trên Mac, nhất là lỗi mạng. Có link tải bản x86 và arm64, video thao tác và cách gửi kết quả chẩn đoán cho đội hỗ trợ.",
-          "audience": [
-            "admin"
-          ],
-          "level": "Cơ bản",
-          "lang": "VI",
-          "minutes": 5,
-          "shared": true,
-          "created": "2026-08-28",
-          "products": [
-            "lark"
-          ]
-        },
-        {
-          "token": "SERywKxG6idQxwkTC5gceuV9nqc",
-          "title": "Cách lấy Performance Record của Base",
-          "desc": "Dùng khi Base chạy chậm hoặc treo. Bản ghi hiệu năng cho biết nút thắt nằm ở đâu.",
-          "audience": [
-            "admin"
-          ],
-          "level": "Cơ bản",
-          "lang": "VI",
-          "minutes": 3,
-          "shared": true,
-          "created": "2025-07-30",
-          "products": [
-            "lark"
-          ]
-        },
         {
           "token": "OHPgwIx2LiOdBUkpUrWcZAs0nEg",
           "title": "Cần hỗ trợ thì tìm ai",
@@ -791,8 +1272,58 @@
           "products": [
             "lark"
           ]
+        },
+        {
+          "token": "SERywKxG6idQxwkTC5gceuV9nqc",
+          "title": "Cách lấy Performance Record của Base",
+          "desc": "Dùng khi Base chạy chậm hoặc treo. Bản ghi hiệu năng cho biết nút thắt nằm ở đâu.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 3,
+          "shared": true,
+          "created": "2025-07-30",
+          "products": [
+            "lark"
+          ]
+        },
+        {
+          "token": "TZWqwUpN6igEtPkUhKdcJLjLndh",
+          "title": "AHA Doctor cho Mac",
+          "desc": "Công cụ tự chẩn đoán và sửa các lỗi thường gặp của Lark trên Mac, nhất là lỗi mạng. Có link tải bản x86 và arm64, video thao tác và cách gửi kết quả chẩn đoán cho đội hỗ trợ.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 5,
+          "shared": true,
+          "created": "2026-08-28",
+          "products": [
+            "lark"
+          ]
+        },
+        {
+          "token": "ZFQ3wOU7niCYdrkB4jbc3LOFnjh",
+          "title": "AHA Computer Doctor for Mac (English)",
+          "desc": "Bản tiếng Anh của hướng dẫn AHA Doctor: mục đích, link tải bản x86 và arm64, cách chạy chẩn đoán mạng và gửi phản hồi. Dùng khi người dùng hoặc IT của khách cần tài liệu tiếng Anh.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Cơ bản",
+          "lang": "EN",
+          "minutes": 5,
+          "shared": true,
+          "created": "2026-08-31",
+          "products": [
+            "lark"
+          ]
         }
-      ]
+      ],
+      "product": "lark",
+      "keep_order": true
     }
   ],
   "products": [

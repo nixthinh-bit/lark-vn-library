@@ -208,23 +208,25 @@ TEMPLATES = {"pair": t_pair, "grid": t_grid, "dark": t_dark}
 
 # ------------------------------------------------------------------ assemble
 navs, sections = [], []
-# Muc lon tren thanh dieu huong.
-CLUSTERS = [
-    ("Giá trị", ["gia-tri"]),
-    ("Bắt đầu", ["bat-dau"]),
-    ("Tính năng Lark", ["quy-trinh", "base"]),
-    ("Dola", ["tinh-nang-dola"]),
-    ("AI trong Lark", ["ai"]),
-    ("Quản trị", ["quan-tri"]),
-    ("Hỗ trợ", ["ho-tro"]),
-]
-_present = {g["id"] for g in data["groups"]}
-for label, ids in CLUSTERS:
-    ids = [i for i in ids if i in _present]
-    if ids:
-        navs.append(
-            f'<a class="nav-item" href="#{ids[0]}" data-nav="{ids[0]}" data-ids="{" ".join(ids)}">{esc(label)}</a>'
-        )
+# Thanh dieu huong: khi xem "Tat ca" chi co Gia tri, Dola, Lark; chon mot san pham thi hien cac muc cua no.
+SHORT = {"dola-bat-dau": "Bắt đầu", "dola-su-dung": "Sử dụng", "dola-thuong-mai": "Gói và credit", "dola-quan-tri": "Quản trị",
+         "dola-tich-hop": "Tích hợp", "bat-dau": "Onboarding", "tinh-nang": "Tính năng", "ai": "AI", "trien-khai-ai": "Triển khai AI",
+         "quan-tri": "Quản trị", "ho-tro": "Hỗ trợ"}
+
+
+def nav(label, ids, when):
+    hide = "" if when == "" else " off"
+    navs.append(f'<a class="nav-item{hide}" href="#{ids[0]}" data-nav="{ids[0]}" data-when="{when}" data-ids="{" ".join(ids)}">{esc(label)}</a>')
+
+
+of = {p: [g["id"] for g in data["groups"] if g.get("product") == p] for p in ("dola", "lark")}
+nav("Giá trị", ["gia-tri"], "")
+nav("Dola", of["dola"], "")
+nav("Lark", of["lark"], "")
+for p, ids in of.items():
+    nav("Giá trị", ["gia-tri"], p)
+    for i in ids:
+        nav(SHORT[i], [i], p)
 for g in data["groups"]:
     cls = " ".join(
         filter(
@@ -240,7 +242,7 @@ for g in data["groups"]:
         f"""  <section class="{cls}" id="{esc(g['id'])}">
     <div class="wrap">
       <div class="sec-head">
-        <h2>{esc(g['name'])}</h2>
+        {f'<span class="badge p-{g["product"]}">{esc(PRODUCT[g["product"]])}</span><br>' if g.get("product") else ""}<h2>{esc(g['name'])}</h2>
         <p class="lead">{esc(g['lead'])}</p>
       </div>
 {TEMPLATES[g['template']](g)}    </div>
@@ -565,12 +567,13 @@ footer b {{ color: #cbd3e2; }}
   var sections = [].slice.call(document.querySelectorAll('.section'));
   var navs = [].slice.call(document.querySelectorAll('.nav-item'));
   var empty = document.getElementById('empty');
-  var product = '', tab = 'all';
+  var product = '';
 
   function apply() {{
     var shown = 0;
     items.forEach(function (el) {{
       var okT = !product || !el.dataset.p || el.dataset.p.split(' ').indexOf(product) > -1;
+      var sec = el.closest('.section'), tab = sec.dataset.tab || 'all';
       var okG = !el.dataset.sg || tab === 'all' || el.dataset.sg === tab;
       var on = okT && okG;
       el.classList.toggle('hide', !on);
@@ -580,6 +583,7 @@ footer b {{ color: #cbd3e2; }}
       s.classList.toggle('hide', s.querySelectorAll('.item:not(.hide)').length === 0);
     }});
     navs.forEach(function (n) {{
+      n.classList.toggle('off', n.dataset.when !== product);
       var all = n.dataset.ids.split(' ').every(function (id) {{
         var sec = document.getElementById(id);
         return !sec || sec.classList.contains('hide');
@@ -593,7 +597,8 @@ footer b {{ color: #cbd3e2; }}
   // #lark and #dola are shareable links that open the page filtered to one product.
   function choose(p) {{
     if (p === product) return;
-    product = p; tab = 'all';
+    product = p;
+    sections.forEach(function (s) {{ delete s.dataset.tab; }});
     tabs.forEach(function (o) {{ o.classList.toggle('on', o.dataset.tab === 'all'); }});
     h1.textContent = NAMES[p];
     sets.forEach(function (o) {{
@@ -621,8 +626,9 @@ footer b {{ color: #cbd3e2; }}
   addEventListener('DOMContentLoaded', fromHash);
   tabs.forEach(function (t) {{
     t.addEventListener('click', function () {{
-      tab = t.dataset.tab;
-      tabs.forEach(function (o) {{ o.classList.toggle('on', o === t); }});
+      var sec = t.closest('.section');
+      sec.dataset.tab = t.dataset.tab;
+      tabs.forEach(function (o) {{ if (sec.contains(o)) o.classList.toggle('on', o === t); }});
       apply();
     }});
   }});
@@ -804,6 +810,8 @@ nav { gap: 20px; }
 .sw:hover { color: #fff; }
 .sw.on { background: #fff; color: #0c1b52; }
 .section { scroll-margin-top: 62px; }
+.nav-item.off { display: none; }
+.sec-head .badge { display: inline-block; margin-bottom: 8px; }
 @media (max-width: 1080px) {
   .head-in { flex-wrap: wrap; height: auto; gap: 0 16px; padding-top: 10px; }
   .switch { margin-left: auto; }
