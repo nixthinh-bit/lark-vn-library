@@ -2,7 +2,7 @@
 """Doc content.json roi sinh ra index.html (mot file tu chua, khong CDN).
 
 Ba nhom layout, khong hon:
-  split  1 the lon "doc truoc" + cac the con      (chi nhom dau)
+  pair   hai the lon ngang nhau + khoi "khi nao dung gi" (chi nhom dau)
   grid   luoi the doc dong nhat, co the kem tab loc (moi nhom giua)
   dark   dai mau dam: kenh ho tro + danh sach doc  (chi nhom cuoi)
 Danh tinh moi nhom nam o header + nen tint, khong o kieu bo cuc.
@@ -22,12 +22,12 @@ for _g in data["groups"]:
     for _c in (_g["subgroups"] if "subgroups" in _g else [_g]):
         _c["docs"] = [d for d in _c["docs"] if not d.get("hidden")]
 
-# Dola docs lead, starting with the Dola Work intro; the rest is newest first, by wiki node creation date.
-PIN = "S9XZwp1D2iGKJrkwY44ctdxnnLb"
+# Featured docs lead the card fan, in the order listed in content.json; groups are newest first.
+FEATURED = meta["featured"]
 
 
 def doc_order(d):
-    return (d["token"] == PIN, "dola" in d["title"].lower(), d.get("created", ""))
+    return d.get("created", "")
 
 
 for _g in data["groups"]:
@@ -91,6 +91,7 @@ LOCK_NOTE = (
     else ""
 )
 
+PRODUCT = {p["id"]: p["label"] for p in data["products"]}
 LEVEL = {"Cơ bản": "lv1", "Trung cấp": "lv2", "Nâng cao": "lv3"}
 
 
@@ -98,12 +99,14 @@ def attrs(doc):
     """Thuoc tinh chung cho moi phan tu tai lieu, dung cho tab loc chu de."""
     return (
         f'href="{WIKI}{esc(doc["token"])}" target="_blank" rel="noopener" '
-        f'data-topics="{esc(" ".join(doc.get("topics", [])))}"'
+        f'data-p="{" ".join(doc["products"])}"'
     )
 
 
 def meta_row(doc):
     bits = [
+        f'<span class="badge p-{p}">{esc(PRODUCT[p])}</span>' for p in doc["products"]
+    ] + [
         f'<span class="badge {LEVEL.get(doc["level"], "lv1")}">{esc(doc["level"])}</span>',
         f'<span class="badge lang">{esc(doc["lang"])}</span>',
     ]
@@ -125,22 +128,28 @@ def card(d, sg=None):
 
 
 # ----------------------------------------------------------------- templates
-def t_split(g):
-    lead, *rest = g["docs"]
-    side = "".join(card(d) for d in rest)
-    return f"""      <div class="split">
-        <a class="feature item" {attrs(lead)}>
-          <h3>{esc(lead['title'])}</h3>
-          <p>{esc(lead['desc'])}</p>
-          <div class="feature-foot">
-            <div class="badges">{meta_row(lead)}</div>
-            <span class="time">{lead['minutes']} phút đọc</span>
-          </div>
-          <span class="btn">Mở tài liệu →</span>
+def t_pair(g):
+    """Hai bai dinh vi ngang nhau, roi khoi "khi nao dung gi"."""
+    feats = "".join(
+        f"""        <a class="feature item" {attrs(d)}>
+          <div class="badges">{meta_row(d)}</div>
+          <h3>{esc(d['title'])}</h3>
+          <p>{esc(d['desc'])}</p>
+          <div class="feature-foot"><span class="btn">Mở tài liệu →</span><span class="time">{d['minutes']} phút đọc</span></div>
         </a>
-        <div class="split-side">
-{side}        </div>
-      </div>
+"""
+        for d in g["docs"]
+    )
+    cols = "".join(
+        f'        <div class="when w-{c["product"]}"><h3>{esc(c["title"])}</h3><ul>'
+        + "".join(f"<li>{esc(x)}</li>" for x in c["points"])
+        + "</ul></div>\n"
+        for c in g["compare"]
+    )
+    return f"""      <div class="pair">
+{feats}      </div>
+      <div class="whens">
+{cols}      </div>
 """
 
 
@@ -157,7 +166,7 @@ def t_grid(g):
             cards += "".join(card(d, sg=key) for d in sg["docs"])
             if not sg["docs"]:
                 cards += (
-                    f'          <div class="card item soon" data-sg="{key}" data-topics="ai">'
+                    f'          <div class="card item soon" data-sg="{key}">'
                     '<div class="badges"><span class="badge lang">Sắp có</span></div>'
                     f'<h3>{esc(sg["name"])}</h3><p>Tài liệu đang được bổ sung.</p></div>\n'
                 )
@@ -194,18 +203,20 @@ def t_dark(g):
 """
 
 
-TEMPLATES = {"split": t_split, "grid": t_grid, "dark": t_dark}
+TEMPLATES = {"pair": t_pair, "grid": t_grid, "dark": t_dark}
 
 # ------------------------------------------------------------------ assemble
 navs, sections = [], []
-# Muc lon tren thanh dieu huong: gom cac nhom theo thu tu Tinh nang, Lark x AI, Quan tri, Kiem tra ky thuat.
+# Muc lon tren thanh dieu huong.
 CLUSTERS = [
-    ("Tính năng của Lark", ["gia-tri", "bat-dau", "quy-trinh", "base"]),
-    ("Lark x AI", ["ai"]),
-    ("Quản trị và bảo mật", ["quan-tri"]),
-    ("Kiểm tra kỹ thuật", ["ho-tro"]),
+    ("Giá trị", ["gia-tri"]),
+    ("Bắt đầu", ["bat-dau"]),
+    ("Tính năng Lark", ["quy-trinh", "base"]),
+    ("Dola", ["tinh-nang-dola"]),
+    ("AI trong Lark", ["ai"]),
+    ("Quản trị", ["quan-tri"]),
+    ("Hỗ trợ", ["ho-tro"]),
 ]
-RENAME = {"ai": "Lark x AI", "ho-tro": "Kiểm tra kỹ thuật"}
 _present = {g["id"] for g in data["groups"]}
 for label, ids in CLUSTERS:
     ids = [i for i in ids if i in _present]
@@ -228,7 +239,7 @@ for g in data["groups"]:
         f"""  <section class="{cls}" id="{esc(g['id'])}">
     <div class="wrap">
       <div class="sec-head">
-        <h2>{esc(RENAME.get(g['id'], g['name']))}</h2>
+        <h2>{esc(g['name'])}</h2>
         <p class="lead">{esc(g['lead'])}</p>
       </div>
 {TEMPLATES[g['template']](g)}    </div>
@@ -237,10 +248,14 @@ for g in data["groups"]:
     )
 
 all_docs = [d for g in data["groups"] for d in docs_of(g)]
-topic_tabs = "".join(
-    f'<button type="button" class="topic" data-topic="{esc(t["id"])}" aria-pressed="false">'
-    f'{esc(t["label"])}<span>{sum(t["id"] in d.get("topics", []) for d in all_docs)}</span></button>'
-    for t in data["topics"]
+COUNT = {p: sum(p in d["products"] for d in all_docs) for p in PRODUCT}
+switch = '<a class="sw on" href="#" data-set="" aria-current="true">Tất cả</a>' + "".join(
+    f'<a class="sw" href="#{p}" data-set="{p}">{esc(l)}</a>' for p, l in PRODUCT.items()
+)
+doors = "".join(
+    f'<a class="door d-{p["id"]}" href="#{p["id"]}" data-set="{p["id"]}"><b>{esc(p["title"])}</b>'
+    f'<span>{esc(p["door"])}</span><i>{COUNT[p["id"]]} tài liệu →</i></a>'
+    for p in data["products"]
 )
 
 HTML = f"""<!DOCTYPE html>
@@ -317,7 +332,7 @@ nav::-webkit-scrollbar {{ display: none; }}
     linear-gradient(180deg, #d4e8ff, #f3f8ff 78%, #fff);
   overflow: hidden;
 }}
-.hero {{ padding: 64px 0 46px; }}
+.hero {{ padding-block: 64px 46px; }}
 .hero-grid {{ display: grid; grid-template-columns: .95fr 1.25fr; gap: 40px; align-items: center; perspective: 1500px; }}
 .eyebrow {{
   display: inline-block; padding: 6px 14px; border-radius: var(--r-full); background: #fff;
@@ -356,23 +371,6 @@ nav::-webkit-scrollbar {{ display: none; }}
 .c1 {{ left: -34px; top: 36px; transform: translateZ(90px); }}
 .dot {{ width: 10px; height: 10px; border-radius: 50%; background: #ff7a3d; }}
 .dot.t {{ background: #19c3b0; }}
-.topics {{
-  display: inline-flex; gap: 8px; flex-wrap: wrap; margin-top: 44px; padding: 6px;
-  border-radius: var(--r-full); background: rgba(255,255,255,.75);
-}}
-.topic {{
-  -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 10px;
-  padding: 10px 18px; font: inherit; font-size: 14px; font-weight: 600; color: #3f4f78;
-  background: transparent; border: 0; border-radius: var(--r-full);
-  transition: color .18s, background .18s, box-shadow .18s;
-}}
-.topic span {{
-  min-width: 24px; padding: 1px 7px; font-size: 12px; font-weight: 600; text-align: center;
-  color: var(--brand-dk); background: var(--brand-soft); border-radius: var(--r-full);
-}}
-.topic:hover {{ color: var(--brand); }}
-.topic.on {{ background: var(--brand); color: #fff; box-shadow: 0 8px 14px -6px rgba(40,90,230,.6); }}
-.topic.on span {{ background: rgba(255,255,255,.22); color: #fff; }}
 
 /* ============ section shell ============ */
 .section {{ padding: 74px 0; scroll-margin-top: 62px; }}
@@ -399,8 +397,7 @@ nav::-webkit-scrollbar {{ display: none; }}
 .go {{ font-size: 12.5px; font-weight: 600; color: var(--brand); }}
 .arrow {{ color: var(--muted); font-size: 17px; transition: transform .2s, color .2s; }}
 
-/* ============ split (nhom dau) ============ */
-.split {{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: stretch; }}
+/* ============ pair (nhom dau) ============ */
 .feature {{
   display: flex; flex-direction: column; gap: 12px; padding: 34px 34px 30px;
   background: var(--ink); border-radius: var(--r-md); color: #fff;
@@ -420,7 +417,6 @@ nav::-webkit-scrollbar {{ display: none; }}
   transition: background .2s;
 }}
 .feature:hover .btn {{ background: #4a80ff; }}
-.split-side {{ display: flex; flex-direction: column; gap: 16px; }}
 
 /* ============ grid (cac nhom giua) ============ */
 .tabs {{ display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 22px; }}
@@ -493,18 +489,16 @@ footer b {{ color: #cbd3e2; }}
 
 /* ============ responsive ============ */
 @media (max-width: 900px) {{
-  .hero {{ padding: 40px 0 32px; }}
   .hero-grid {{ grid-template-columns: 1fr; gap: 44px; }}
   .hero h1 {{ font-size: 38px; }}
   .kvwrap {{ transform: none; }}
   .c1 {{ left: -8px; }}
-  .split, .dark-grid {{ grid-template-columns: 1fr; }}
+  .dark-grid {{ grid-template-columns: 1fr; }}
   .section {{ padding: 54px 0; }}
 }}
 @media (max-width: 600px) {{
   .wrap {{ padding: 0 16px; }}
   .head-in {{ gap: 16px; }}
-  .topic {{ padding: 10px 16px; font-size: 13.5px; }}
   .grid {{ grid-template-columns: 1fr; }}
   .chans {{ grid-template-columns: 1fr; }}
   .feature {{ padding: 26px 22px 24px; }}
@@ -526,8 +520,9 @@ footer b {{ color: #cbd3e2; }}
 
 <header>
   <div class="wrap head-in">
-    <span class="logo">Thư viện <b>Lark</b></span>
-    <nav>{''.join(navs)}</nav>
+    <a class="logo" href="#" data-set="">Thư viện <b>Lark và Dola</b></a>
+    <nav aria-label="Mục">{''.join(navs)}</nav>
+    <div class="switch" role="group" aria-label="Chọn sản phẩm">{switch}</div>
   </div>
 </header>
 
@@ -536,21 +531,22 @@ footer b {{ color: #cbd3e2; }}
   <div class="hero-grid" id="hero">
     <div>
       <span class="eyebrow">Dành cho partner và khách hàng tại Việt Nam</span>
-      <h1>Thư viện Lark <em>tiếng Việt</em></h1>
+      <h1><span id="h1p">Thư viện Lark và Dola</span> <em>tiếng Việt</em></h1>
       <p>{esc(meta['subtitle'])}</p>
-      <div class="hero-cta"><a class="cta" href="#{esc(data['groups'][0]['id'])}">Khám phá tài liệu</a></div>
+      <div class="doors">{doors}</div>
     </div>
     <div class="kvwrap" id="kvwrap" aria-hidden="true">
       <div class="kv"><img src="{KV}" alt=""></div>
       <div class="chip c1"><img src="{LOGO}" alt="">Lark</div>
+      <div class="chip c2"><span class="dot t"></span>Dola</div>
     </div>
   </div>
-  <div class="topics" role="group" aria-label="Lọc theo chủ đề">{topic_tabs}</div>
+  <!--RING-->
 </div>
 </div>
 
 {''.join(sections)}
-<div class="wrap"><div class="empty" id="empty">Không có tài liệu nào thuộc chủ đề này.</div></div>
+<div class="wrap"><div class="empty" id="empty">Chưa có tài liệu nào ở đây.</div></div>
 
 <footer>
   <div class="wrap">
@@ -561,25 +557,24 @@ footer b {{ color: #cbd3e2; }}
 
 <script>
 (function () {{
-  var topics = [].slice.call(document.querySelectorAll('.topic'));
-  var subtabs = [].slice.call(document.querySelectorAll('.tabs'));
+  var sets = [].slice.call(document.querySelectorAll('[data-set]')), h1 = document.getElementById('h1p');
+  var NAMES = {{ '': 'Thư viện Lark\\u00a0và\\u00a0Dola', lark: 'Thư viện Lark', dola: 'Thư viện Dola' }};
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
   var items = [].slice.call(document.querySelectorAll('.item'));
   var sections = [].slice.call(document.querySelectorAll('.section'));
   var navs = [].slice.call(document.querySelectorAll('.nav-item'));
   var empty = document.getElementById('empty');
-  var topic = null, tab = 'all';
+  var product = '', tab = 'all';
 
   function apply() {{
     var shown = 0;
     items.forEach(function (el) {{
-      var okT = !topic || el.dataset.topics.split(' ').indexOf(topic) > -1;
-      var okG = topic || !el.dataset.sg || tab === 'all' || el.dataset.sg === tab;
+      var okT = !product || !el.dataset.p || el.dataset.p.split(' ').indexOf(product) > -1;
+      var okG = !el.dataset.sg || tab === 'all' || el.dataset.sg === tab;
       var on = okT && okG;
       el.classList.toggle('hide', !on);
       if (on) shown++;
     }});
-    subtabs.forEach(function (t) {{ t.classList.toggle('hide', !!topic); }});
     sections.forEach(function (s) {{
       s.classList.toggle('hide', s.querySelectorAll('.item:not(.hide)').length === 0);
     }});
@@ -590,21 +585,39 @@ footer b {{ color: #cbd3e2; }}
       }});
       n.classList.toggle('hide', all);
     }});
-    if (window.ringBuild) window.ringBuild(topic);
+    if (window.ringBuild) window.ringBuild(product);
     empty.style.display = shown === 0 ? 'block' : 'none';
   }}
 
-  // Topic tabs toggle: click the active one again to show everything.
-  topics.forEach(function (b) {{
-    b.addEventListener('click', function () {{
-      topic = topic === b.dataset.topic ? null : b.dataset.topic;
-      topics.forEach(function (o) {{
-        var on = o.dataset.topic === topic;
-        o.classList.toggle('on', on); o.setAttribute('aria-pressed', on);
-      }});
-      apply();
+  // #lark and #dola are shareable links that open the page filtered to one product.
+  function choose(p) {{
+    if (p === product) return;
+    product = p; tab = 'all';
+    tabs.forEach(function (o) {{ o.classList.toggle('on', o.dataset.tab === 'all'); }});
+    h1.textContent = NAMES[p];
+    sets.forEach(function (o) {{
+      var on = o.dataset.set === p;
+      o.classList.toggle('on', on);
+      if (on && !o.classList.contains('logo')) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current');
+    }});
+    apply();
+  }}
+  sets.forEach(function (b) {{
+    b.addEventListener('click', function (e) {{
+      e.preventDefault();
+      choose(b.dataset.set);
+      try {{ history.replaceState(null, '', b.dataset.set ? '#' + b.dataset.set : location.pathname + location.search); }} catch (_) {{}}
+      if (b.classList.contains('door')) document.getElementById('ring').scrollIntoView({{ block: 'center' }});
+      else scrollTo(0, 0);
     }});
   }});
+  function fromHash() {{
+    var h = location.hash.slice(1), sec = h && document.getElementById(h);
+    if (h === 'lark' || h === 'dola') choose(h);
+    else if (sec && sec.classList.contains('hide')) {{ choose(''); sec.scrollIntoView(); }}
+  }}
+  addEventListener('hashchange', fromHash);
+  addEventListener('DOMContentLoaded', fromHash);
   tabs.forEach(function (t) {{
     t.addEventListener('click', function () {{
       tab = t.dataset.tab;
@@ -664,15 +677,6 @@ D_CSS = """
 .kv { box-shadow: 0 0 0 8px rgba(255,255,255,.22), 0 40px 50px -26px rgba(0,10,80,.7); }
 .chip { color: #0c1b52; }
 .ring-gap { height: 44px; }
-.ring-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 48px; }
-.ring-bar h2 { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
-.topics { margin: 0; padding: 0; background: none; }
-.topic { background: rgba(255,255,255,.16); color: #fff; box-shadow: 0 5px 0 rgba(0,20,100,.35); }
-.topic span { background: rgba(255,255,255,.22); color: #fff; }
-.topic:hover { color: #fff; background: rgba(255,255,255,.26); }
-.topic:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,20,100,.35); }
-.topic.on { background: #fff; color: #0c1b52; box-shadow: 0 5px 0 #aebfee; }
-.topic.on span { background: #eaf0ff; color: #1d54e0; }
 .ring { position: relative; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .spin { position: absolute; inset: 0; perspective: 1300px; }
 /* xoe bai: moi the la mot khoi rieng, .e1-.e4 la cac lop tao do day, .s la lop to toi khi the lui ra sau */
@@ -736,13 +740,12 @@ body { background: linear-gradient(180deg, #2756d6 0, #1f4cc4 45%, #173b9e 100%)
 .section.dark { background: #0b1a52; }
 .empty { color: #dbe5ff; }
 .hero p.ring-hint { text-align: center; font-size: 13px; color: #dbe5ff; max-width: none; margin: 0; padding-bottom: 30px; }
-@media (max-width: 900px) { .ring-bar h2 { font-size: 22px; } }
 .card.soon { background: rgba(255,255,255,.14); color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.4); min-height: 140px; }
 .card.soon h3 { color: #fff; } .card.soon p { color: #dbe5ff; }
 .card.soon .badge { background: rgba(255,255,255,.2); color: #fff; }
 .card.soon:hover { transform: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.4); }
 /* khoang cach gon hon */
-.hero { padding: 40px 0 16px; }
+.hero { padding-block: 40px 16px; }
 .ring-gap { height: 20px; }
 .ring { height: 350px; }
 .rnav { top: 50%; }
@@ -752,11 +755,68 @@ body { background: linear-gradient(180deg, #2756d6 0, #1f4cc4 45%, #173b9e 100%)
 .sec-head h2 { font-size: 25px; }
 .tabs { margin-bottom: 18px; }
 .grid { gap: 20px; }
-.split { gap: 20px; }
 .dark-grid { gap: 32px; }
 .feature { padding: 28px 28px 24px; }
 footer { padding: 26px 0; }
-@media (max-width: 900px) { .hero { padding: 32px 0 12px; } .section { padding: 36px 0; } }
+@media (max-width: 900px) { .hero { padding-block: 28px 12px; } .section { padding: 36px 0; } }
+/* ============ Lark + Dola ============ */
+:root { --dola: #0a7a6c; --dola-soft: #d5f5ee; --dola-edge: #7fd3c4; }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); }
+.badge.p-lark { background: var(--brand-dk); color: #fff; }
+.badge.p-dola { background: var(--dola); color: #fff; }
+.lv3 { background: #c3d5ff; color: #143a9e; } .feature .lv3 { background: #c3d5ff; color: #143a9e; }
+.feature .badge.p-lark { background: var(--brand-dk); color: #fff; }
+.feature .badge.p-dola { background: var(--dola); color: #fff; }
+.card[data-p="dola"], .card[data-p="dola"]:hover { box-shadow: 0 10px 0 var(--dola-edge), 0 34px 36px -20px rgba(0,10,80,.7); }
+.feature[data-p="dola"] { box-shadow: 0 12px 0 var(--dola-edge), 0 38px 40px -20px rgba(0,10,80,.7); }
+.rc.dola .e { background: #a5ded3; } .rc.dola .e1 { background: var(--dola-edge); } .rc.dola .e4 { background: #cdeee7; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.feature-foot { justify-content: space-between; margin-top: 4px; }
+.btn { margin-top: 0; }
+.whens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+.when { border-top: 3px solid #a9c2ff; padding-top: 14px; }
+.when.w-dola { border-color: #6fe0cd; } .when.w-both { border-color: #ff8a4c; }
+.when h3 { font-size: 17px; margin-bottom: 8px; }
+.when ul { padding-left: 18px; color: #dbe5ff; font-size: 14.5px; }
+.when li + li { margin-top: 6px; }
+.hero h1 { font-size: 52px; line-height: 1.06; }
+.hero h1 em { display: block; }
+.doors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+.door { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 22px; background: #fff; color: #0c1b52; box-shadow: 0 7px 0 #9db3ee, 0 18px 24px -10px rgba(0,10,80,.5); transition: transform .15s, box-shadow .15s; }
+.door b { font-size: 17px; letter-spacing: -.01em; }
+.door span { font-size: 13px; line-height: 1.45; color: #46557f; flex: 1; }
+.door i { font-style: normal; font-size: 13px; font-weight: 600; color: var(--brand-dk); margin-top: 6px; }
+.door.d-dola { box-shadow: 0 7px 0 var(--dola-edge), 0 18px 24px -10px rgba(0,10,80,.5); }
+.door.d-dola i { color: var(--dola); }
+.door:hover { transform: translateY(-2px); } .door:active { transform: translateY(4px); }
+.door.on { outline: 3px solid #ff8a4c; outline-offset: 3px; }
+.c2 { right: -14px; bottom: 34px; transform: translateZ(70px); }
+.head-in { gap: 24px; }
+nav { gap: 20px; }
+.switch { display: flex; flex: none; padding: 3px; border-radius: 999px; background: rgba(0,15,90,.35); }
+.sw { padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: #dbe5ff; white-space: nowrap; }
+.sw:hover { color: #fff; }
+.sw.on { background: #fff; color: #0c1b52; }
+.section { scroll-margin-top: 62px; }
+@media (max-width: 1080px) {
+  .head-in { flex-wrap: wrap; height: auto; gap: 0 16px; padding-top: 10px; }
+  .switch { margin-left: auto; }
+  nav { order: 3; flex: 1 0 100%; }
+  .nav-item { padding: 12px 0 14px; } .nav-item::before { bottom: 8px; }
+  .section { scroll-margin-top: 100px; }
+}
+@media (max-width: 900px) {
+  .hero h1 { font-size: 38px; }
+  .c1 { left: 12px; top: 14px; } .c2 { right: 12px; bottom: 14px; }
+  .kvwrap { margin: 0 8px; }
+  .whens { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 600px) {
+  .ring { height: 390px; } .spin { bottom: 60px; }
+  .rnav { top: auto; bottom: 0; width: 46px; height: 46px; } .rnav.l { left: calc(50% - 58px); } .rnav.r { right: calc(50% - 58px); }
+  .hero p.ring-hint { margin-top: 20px; }
+}
+@media (max-width: 420px) { .logo { font-size: 14.5px; } .sw { padding: 7px 11px; font-size: 13px; } .hero h1 { font-size: 34px; } .door { padding: 14px; } }
 """
 D_JS = """
 (function () {{
@@ -774,12 +834,12 @@ D_JS = """
   }};
   var pos = new Spring(0, 130, .74), tx = new Spring(0, 140, .85), ty = new Spring(0, 140, .85), lift = new Spring(0, 170, .7);
   var W = ring.clientWidth, drag = null, moved = 0, raf = 0, last = 0, shown = 0;
-  window.ringBuild = function (topic) {{
-    list = DATA.filter(function (d) {{ return !topic || d.tp.indexOf(topic) > -1; }}).slice(0, 8);
+  window.ringBuild = function (p) {{
+    list = DATA.filter(function (d) {{ return !p || d.p.indexOf(p) > -1; }}).slice(0, 8);
     n = list.length; loop = n >= 5;
     spin.innerHTML = list.map(function (d, i) {{
-      return '<a class="rc" draggable="false" href="' + d.u + '" target="_blank" rel="noopener" data-i="' + i + '"><i class="e e1"></i><i class="e e2"></i><i class="e e3"></i><i class="e e4"></i><div class="rf">' +
-        '<div class="badges"><span class="badge ' + d.lv + '">' + esc(d.l) + '</span></div><h3>' + esc(d.t) + '</h3><p>' + esc(d.d) +
+      return '<a class="rc' + (d.p[0] === 'dola' ? ' dola' : '') + '" draggable="false" href="' + d.u + '" target="_blank" rel="noopener" data-i="' + i + '"><i class="e e1"></i><i class="e e2"></i><i class="e e3"></i><i class="e e4"></i><div class="rf">' +
+        '<div class="badges">' + d.p.map(function (p) {{ return '<span class="badge p-' + p + '">' + (p === 'dola' ? 'Dola' : 'Lark') + '</span>'; }}).join('') + '<span class="badge ' + d.lv + '">' + esc(d.l) + '</span></div><h3>' + esc(d.t) + '</h3><p>' + esc(d.d) +
         '</p><span class="time">' + d.m + ' phút đọc</span></div><i class="s"></i></a>';
     }}).join('');
     cards = [].map.call(spin.children, function (el) {{ return {{ el: el, s: el.lastChild, kids: [].slice.call(el.children, 0, -1), z: null, o: 1 }}; }});
@@ -900,13 +960,14 @@ D_JS = """
     var d = off(+a.dataset.i) + pos.x - Math.round(pos.t); go(Math.round(loop ? ((d + n / 2) % n + n) % n - n / 2 : d));
   }});
   addEventListener('resize', function () {{ W = ring.clientWidth; draw(); }});
-  window.ringBuild(null);
+  window.ringBuild('');
 }})();
 """
-# Same order as the sections: Dola Work intro in the centre slot, other Dola docs, then newest first.
+# Featured docs first (they alternate Dola and Lark), then newest first.
 _ring = sorted(all_docs, key=doc_order, reverse=True)
+_ring.sort(key=lambda d: FEATURED.index(d["token"]) if d["token"] in FEATURED else len(FEATURED))
 RING_JSON = json.dumps(
-    [{"t": d["title"], "d": d["desc"], "u": WIKI + d["token"], "tp": d.get("topics", []),
+    [{"t": d["title"], "d": d["desc"], "u": WIKI + d["token"], "p": d["products"],
       "m": d["minutes"], "l": d["level"], "lv": LEVEL.get(d["level"], "lv1")} for d in _ring],
     ensure_ascii=False,
 ).replace("</", "<\\/")
@@ -917,7 +978,7 @@ D_RING = f"""<div class="ring-gap"></div>
 <button type="button" class="rnav l" id="rprev" aria-label="Thẻ trước">‹</button><button type="button" class="rnav r" id="rnext" aria-label="Thẻ sau">›</button></div>
 <p class="ring-hint">Kéo để lật bài · bấm thẻ bên cạnh để đưa ra trước · bấm thẻ chính để mở tài liệu. Các bài đầy đủ nằm bên dưới.</p>"""
 
-HTML = HTML.replace(f'<div class="topics" role="group" aria-label="Lọc theo chủ đề">{topic_tabs}</div>', D_RING, 1)
+HTML = HTML.replace('<!--RING-->', D_RING, 1)
 HTML = HTML.replace("</style>", D_CSS.replace("{{", "{").replace("}}", "}") + "</style>", 1)
 HTML = HTML.replace("</script>\n</body>", "</script>\n<script>" + D_JS.replace("{{", "{").replace("}}", "}").replace("__RING__", RING_JSON).replace("__ICONS__", ICON_JSON) + "</script>\n</body>", 1)
 out = HERE / "index.html"

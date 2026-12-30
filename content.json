@@ -1,10 +1,20 @@
 {
   "meta": {
-    "title": "Thư viện Lark tiếng Việt",
-    "subtitle": "Tài liệu tiếng Việt để dùng và triển khai Lark, từ cài đặt, Base, OKR, phê duyệt đến AI và bảo mật. Tổng hợp bởi Thinh Le, CSM - Creativity Service Platform, phụ trách Lark và Dola tại VN.",
+    "title": "Thư viện Lark và Dola tiếng Việt",
+    "subtitle": "Tài liệu tiếng Việt để dùng và triển khai Lark và Dola, từ cài đặt, Base, phê duyệt đến AI, credit và bảo mật. Tổng hợp bởi Thinh Le, CSM - Creativity Service Platform, phụ trách Lark và Dola tại VN.",
     "credit": "Được tổng hợp và xây dựng bởi Thinh Le (Customer Success Manager - Lark, Bytedance)",
-    "updated": "09/2026",
-    "wiki_base": "https://bytedance.larkoffice.com/wiki/"
+    "updated": "12/2026",
+    "wiki_base": "https://bytedance.larkoffice.com/wiki/",
+    "featured": [
+      "S9XZwp1D2iGKJrkwY44ctdxnnLb",
+      "WGgzwj3deiBwGZka2Kic4TH6nMf",
+      "LiYEwEkA9iGpKGkNyhtcxGDRnYb",
+      "MupcwDh8ui0QzOkBWFNcOyM4nid",
+      "NVMcwlj41i6MIlkJQFycxi21nRb",
+      "FriRwryWBiaCoHkAAuYc4wQ0nDe",
+      "GeJvwhP1oizPOKkUPaicJMgtnGc",
+      "KDsOw2moYiGPMLkkwx5cBA0Fndg"
+    ]
   },
   "audiences": [
     {
@@ -25,9 +35,9 @@
       "id": "gia-tri",
       "icon": "🎯",
       "name": "Định vị và giá trị",
-      "template": "split",
+      "template": "pair",
       "tint": false,
-      "lead": "Dùng khi cần trả lời câu hỏi vì sao doanh nghiệp nên gom công cụ về một nền tảng.",
+      "lead": "Dùng khi cần trả lời câu hỏi vì sao nên chọn Lark, Dola, hoặc dùng cả hai.",
       "docs": [
         {
           "token": "WGgzwj3deiBwGZka2Kic4TH6nMf",
@@ -41,7 +51,117 @@
           "minutes": 7,
           "shared": true,
           "created": "2025-08-10",
-          "topics": []
+          "products": [
+            "lark"
+          ]
+        },
+        {
+          "token": "LiYEwEkA9iGpKGkNyhtcxGDRnYb",
+          "title": "Dola đã sẵn sàng cho doanh nghiệp",
+          "desc": "Bản tiếng Việt của bài \"Dola is Now Ready for Business\": Dola làm việc trên ngữ cảnh đã kết nối của đội, tạo tài liệu, báo cáo, video với Seedance, hình ảnh với Seedream, website tương tác, bảng tính, và AI nằm trong ranh giới bảo mật của doanh nghiệp.",
+          "audience": [
+            "enduser",
+            "trienkhai"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 5,
+          "shared": true,
+          "created": "2026-12-04",
+          "products": [
+            "dola"
+          ]
+        }
+      ],
+      "keep_order": true,
+      "compare": [
+        {
+          "product": "lark",
+          "title": "Dùng Lark khi",
+          "points": [
+            "Cần gom chat, lịch, họp, tài liệu về một nơi",
+            "Cần quản lý dữ liệu và quy trình bằng Base, phê duyệt",
+            "Cần theo dõi mục tiêu của đội bằng OKR"
+          ]
+        },
+        {
+          "product": "dola",
+          "title": "Dùng Dola khi",
+          "points": [
+            "Cần soạn tài liệu, báo cáo, bảng tính từ một câu lệnh",
+            "Cần tạo hình ảnh, video hoặc website",
+            "Cần AI làm việc với công cụ khác, như TikTok Ads"
+          ]
+        },
+        {
+          "product": "both",
+          "title": "Dùng cả hai khi",
+          "points": [
+            "Muốn AI làm việc trên tài liệu Lark mà bạn có quyền xem",
+            "Muốn mở Dola ngay trong Lark, đăng nhập bằng tài khoản Lark",
+            "Đã cập nhật Lark từ bản 8.7 trở lên"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bat-dau",
+      "icon": "🚀",
+      "name": "Bắt đầu sử dụng",
+      "template": "grid",
+      "tint": true,
+      "lead": "Bộ tài liệu giao cho người dùng mới trong tuần đầu làm quen với Lark và Dola.",
+      "docs": [
+        {
+          "token": "S9XZwp1D2iGKJrkwY44ctdxnnLb",
+          "title": "Công việc tốt hơn bắt đầu với Dola",
+          "desc": "Dola là AI agent của ByteDance tích hợp sâu vào Lark, đăng nhập bằng tài khoản Lark. Giới thiệu bốn nâng cấp Ask, Create, Build, Operate kèm câu lệnh mẫu, so sánh với công cụ AI cá nhân, đối tượng được mời và chi phí.",
+          "audience": [
+            "enduser",
+            "trienkhai"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 10,
+          "shared": true,
+          "created": "2026-11-09",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "AhdCwqXlwiXC85kFb8OcpR1Gn9c",
+          "title": "Tải xuống và đăng nhập Lark",
+          "desc": "Cài đặt trên từng nền tảng, bốn cách đăng nhập gồm email, số điện thoại, quét QR và SSO, cách thêm nhiều tài khoản và đăng xuất.",
+          "audience": [
+            "enduser"
+          ],
+          "level": "Cơ bản",
+          "lang": "VI",
+          "minutes": 3,
+          "shared": true,
+          "created": "2026-06-03",
+          "products": [
+            "lark"
+          ]
+        },
+        {
+          "token": "NLXcwhNSBivJQvkq3fscrd9dnXj",
+          "title": "Tải Lark 8.7.x",
+          "desc": "Link tải bản Lark 8.7.x cho Android, iOS, Windows và Mac kèm thời điểm phát hành từng bản. Phiên bản cần có để dùng Dola trong Lark.",
+          "audience": [
+            "enduser",
+            "admin"
+          ],
+          "level": "Cơ bản",
+          "lang": "EN",
+          "minutes": 1,
+          "shared": true,
+          "created": "2026-11-17",
+          "products": [
+            "lark",
+            "dola"
+          ]
         },
         {
           "token": "SDEBw7SqdiEN4dkpfHHclVjKnAO",
@@ -55,35 +175,8 @@
           "minutes": 10,
           "shared": true,
           "created": "2025-08-28",
-          "topics": [
-            "tinhnang"
-          ]
-        }
-      ],
-      "keep_order": true
-    },
-    {
-      "id": "bat-dau",
-      "icon": "🚀",
-      "name": "Bắt đầu sử dụng",
-      "template": "grid",
-      "tint": true,
-      "lead": "Bộ tài liệu giao cho người dùng mới trong tuần đầu triển khai.",
-      "docs": [
-        {
-          "token": "AhdCwqXlwiXC85kFb8OcpR1Gn9c",
-          "title": "Tải xuống và đăng nhập Lark",
-          "desc": "Cài đặt trên từng nền tảng, bốn cách đăng nhập gồm email, số điện thoại, quét QR và SSO, cách thêm nhiều tài khoản và đăng xuất.",
-          "audience": [
-            "enduser"
-          ],
-          "level": "Cơ bản",
-          "lang": "VI",
-          "minutes": 3,
-          "shared": true,
-          "created": "2026-06-03",
-          "topics": [
-            "tinhnang"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -99,8 +192,8 @@
           "minutes": 10,
           "shared": true,
           "created": "2026-06-03",
-          "topics": [
-            "tinhnang"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -115,11 +208,12 @@
           "minutes": 30,
           "shared": true,
           "created": "2025-10-09",
-          "topics": [
-            "tinhnang"
+          "products": [
+            "lark"
           ]
         }
-      ]
+      ],
+      "keep_order": true
     },
     {
       "id": "quy-trinh",
@@ -142,8 +236,8 @@
           "minutes": 40,
           "shared": true,
           "created": "2026-08-10",
-          "topics": [
-            "tinhnang"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -158,8 +252,8 @@
           "minutes": 20,
           "shared": true,
           "created": "2025-10-09",
-          "topics": [
-            "tinhnang"
+          "products": [
+            "lark"
           ]
         }
       ]
@@ -184,8 +278,8 @@
           "minutes": 17,
           "shared": true,
           "created": "2026-06-26",
-          "topics": [
-            "tinhnang"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -200,8 +294,8 @@
           "minutes": 15,
           "shared": true,
           "created": "2025-05-20",
-          "topics": [
-            "tinhnang"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -216,8 +310,52 @@
           "minutes": 20,
           "shared": true,
           "created": "2025-05-19",
-          "topics": [
-            "tinhnang"
+          "products": [
+            "lark"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tinh-nang-dola",
+      "name": "Làm việc với Dola",
+      "template": "grid",
+      "tint": false,
+      "keep_order": true,
+      "lead": "Kết nối Dola với công cụ đang dùng và giới thiệu Dola cho khách hàng.",
+      "docs": [
+        {
+          "token": "NVMcwlj41i6MIlkJQFycxi21nRb",
+          "title": "Connector TikTok for Business trong Dola",
+          "desc": "Kết nối Dola với TikTok Ads qua MCP để truy vấn, lập kế hoạch, tạo và tối ưu chiến dịch bằng ngôn ngữ tự nhiên. Bốn bước cài đặt và ủy quyền, prompt kiểm tra chỉ đọc và phạm vi khả năng hiện có.",
+          "audience": [
+            "enduser",
+            "trienkhai"
+          ],
+          "level": "Trung cấp",
+          "lang": "VI",
+          "minutes": 8,
+          "shared": true,
+          "created": "2026-11-18",
+          "products": [
+            "dola"
+          ]
+        },
+        {
+          "token": "Or9NwxJf4ilihfkeHwIcAXWvnTg",
+          "title": "Bộ slide giới thiệu Dola cho khách hàng",
+          "desc": "Slide HTML giới thiệu Dola, dùng để trình bày trong buổi gặp hoặc gửi kèm sau buổi demo.",
+          "audience": [
+            "trienkhai"
+          ],
+          "level": "Cơ bản",
+          "lang": "EN",
+          "minutes": 10,
+          "shared": true,
+          "kind": "file",
+          "created": "2026-11-18",
+          "products": [
+            "dola"
           ]
         }
       ]
@@ -227,115 +365,9 @@
       "icon": "🤖",
       "name": "AI trong Lark",
       "template": "grid",
-      "tint": false,
-      "lead": "Chia ba nhánh: năng lực AI có sẵn của Lark, các giải pháp AI bên thứ ba cắm vào Base, và Dola work.",
+      "tint": true,
+      "lead": "Năng lực AI có sẵn của Lark và các giải pháp AI bên thứ ba cắm vào Base.",
       "subgroups": [
-        {
-          "name": "Dola work",
-          "docs": [
-            {
-              "token": "S9XZwp1D2iGKJrkwY44ctdxnnLb",
-              "title": "Dola Work: Công việc tốt hơn bắt đầu với Dola",
-              "desc": "Dola Work là AI agent của ByteDance tích hợp sâu vào Lark, đăng nhập bằng tài khoản Lark. Giới thiệu bốn nâng cấp Ask, Create, Build, Operate kèm câu lệnh mẫu, so sánh với công cụ AI cá nhân, đối tượng được mời và chi phí.",
-              "audience": [
-                "enduser",
-                "trienkhai"
-              ],
-              "level": "Cơ bản",
-              "lang": "VI",
-              "minutes": 10,
-              "shared": true,
-              "created": "2026-11-09",
-              "topics": [
-                "ai"
-              ]
-            },
-            {
-              "token": "GeJvwhP1oizPOKkUPaicJMgtnGc",
-              "title": "Quản lý gói và credit Dola (Admin)",
-              "desc": "Credit Dola là gì, cách nhận và thứ tự trừ. Kèm từng bước cho quản trị viên: mua gói Dola Team, cấp suất, xem đơn hàng và hóa đơn, theo dõi mức sử dụng và đặt giới hạn credit cho thành viên hoặc phòng ban.",
-              "audience": [
-                "admin"
-              ],
-              "level": "Trung cấp",
-              "lang": "VI",
-              "minutes": 15,
-              "shared": true,
-              "created": "2026-12-23",
-              "topics": [
-                "ai"
-              ]
-            },
-            {
-              "token": "LiYEwEkA9iGpKGkNyhtcxGDRnYb",
-              "title": "Dola đã sẵn sàng cho doanh nghiệp",
-              "desc": "Bản tiếng Việt của bài \"Dola is Now Ready for Business\": Dola làm việc trên ngữ cảnh đã kết nối của đội, tạo tài liệu, báo cáo, video với Seedance, hình ảnh với Seedream, website tương tác, bảng tính, và AI nằm trong ranh giới bảo mật của doanh nghiệp.",
-              "audience": [
-                "enduser",
-                "trienkhai"
-              ],
-              "level": "Cơ bản",
-              "lang": "VI",
-              "minutes": 5,
-              "shared": true,
-              "created": "2026-12-04",
-              "topics": [
-                "ai"
-              ]
-            },
-            {
-              "token": "Or9NwxJf4ilihfkeHwIcAXWvnTg",
-              "title": "Dola Work Customer Deck",
-              "desc": "Bộ slide HTML giới thiệu Dola Work cho khách hàng, dùng để trình bày trong buổi gặp hoặc gửi kèm sau buổi demo.",
-              "audience": [
-                "trienkhai"
-              ],
-              "level": "Cơ bản",
-              "lang": "EN",
-              "minutes": 10,
-              "shared": true,
-              "kind": "file",
-              "created": "2026-11-18",
-              "topics": [
-                "ai"
-              ]
-            },
-            {
-              "token": "NVMcwlj41i6MIlkJQFycxi21nRb",
-              "title": "Connector TikTok for Business trong Dola",
-              "desc": "Kết nối Dola với TikTok Ads qua MCP để truy vấn, lập kế hoạch, tạo và tối ưu chiến dịch bằng ngôn ngữ tự nhiên. Bốn bước cài đặt và ủy quyền, prompt kiểm tra chỉ đọc và phạm vi khả năng hiện có.",
-              "audience": [
-                "enduser",
-                "trienkhai"
-              ],
-              "level": "Trung cấp",
-              "lang": "VI",
-              "minutes": 8,
-              "shared": true,
-              "created": "2026-11-18",
-              "topics": [
-                "ai"
-              ]
-            },
-            {
-              "token": "NLXcwhNSBivJQvkq3fscrd9dnXj",
-              "title": "Tải Lark 8.7.x",
-              "desc": "Link tải bản Lark 8.7.x cho Android, iOS, Windows và Mac kèm thời điểm phát hành từng bản. Phiên bản cần có để dùng Dola Work trong Lark.",
-              "audience": [
-                "enduser",
-                "admin"
-              ],
-              "level": "Cơ bản",
-              "lang": "EN",
-              "minutes": 1,
-              "shared": true,
-              "created": "2026-11-17",
-              "topics": [
-                "ai"
-              ]
-            }
-          ]
-        },
         {
           "name": "AI gốc của Lark",
           "docs": [
@@ -352,8 +384,8 @@
               "minutes": 8,
               "shared": true,
               "created": "2026-09-29",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             },
             {
@@ -369,8 +401,8 @@
               "minutes": 6,
               "shared": true,
               "created": "2026-08-10",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             },
             {
@@ -385,8 +417,8 @@
               "minutes": 20,
               "shared": true,
               "created": "2026-07-01",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             },
             {
@@ -401,10 +433,10 @@
               "minutes": 9,
               "shared": true,
               "created": "2026-03-31",
-              "topics": [
-                "ai"
-              ],
-              "hidden": true
+              "hidden": true,
+              "products": [
+                "lark"
+              ]
             },
             {
               "token": "WvCywIkwriX04TkPh5scl4xHnv1",
@@ -418,8 +450,8 @@
               "minutes": 5,
               "shared": true,
               "created": "2026-03-30",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             },
             {
@@ -434,8 +466,8 @@
               "minutes": 20,
               "shared": true,
               "created": "2025-09-05",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             }
           ]
@@ -455,8 +487,8 @@
               "minutes": 15,
               "shared": true,
               "created": "2025-09-08",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             },
             {
@@ -471,8 +503,8 @@
               "minutes": 10,
               "shared": true,
               "created": "2025-09-08",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             },
             {
@@ -487,8 +519,8 @@
               "minutes": 10,
               "shared": true,
               "created": "2025-09-08",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             },
             {
@@ -503,8 +535,8 @@
               "minutes": 6,
               "shared": true,
               "created": "2025-09-05",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             },
             {
@@ -519,8 +551,8 @@
               "minutes": 30,
               "shared": true,
               "created": "2025-09-04",
-              "topics": [
-                "ai"
+              "products": [
+                "lark"
               ]
             }
           ]
@@ -532,9 +564,25 @@
       "icon": "🛡️",
       "name": "Quản trị và bảo mật",
       "template": "grid",
-      "tint": true,
-      "lead": "Phần IT và ban lãnh đạo của khách sẽ hỏi. Nên chuẩn bị trước khi vào vòng đánh giá bảo mật.",
+      "tint": false,
+      "lead": "Phần IT và ban lãnh đạo của khách sẽ hỏi: bảo mật, phân quyền, gói và credit. Nên chuẩn bị trước vòng đánh giá.",
       "docs": [
+        {
+          "token": "GeJvwhP1oizPOKkUPaicJMgtnGc",
+          "title": "Quản lý gói và credit Dola (Admin)",
+          "desc": "Credit Dola là gì, cách nhận và thứ tự trừ. Kèm từng bước cho quản trị viên: mua gói Dola Team, cấp suất, xem đơn hàng và hóa đơn, theo dõi mức sử dụng và đặt giới hạn credit cho thành viên hoặc phòng ban.",
+          "audience": [
+            "admin"
+          ],
+          "level": "Trung cấp",
+          "lang": "VI",
+          "minutes": 15,
+          "shared": true,
+          "created": "2026-12-23",
+          "products": [
+            "dola"
+          ]
+        },
         {
           "token": "ZV1iweZd0i6fMukaMmJcT5aenOg",
           "title": "Năng lực và bảo mật của Lark CLI",
@@ -548,8 +596,8 @@
           "minutes": 10,
           "shared": true,
           "created": "2026-08-10",
-          "topics": [
-            "ai"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -565,8 +613,9 @@
           "shared": true,
           "kind": "file",
           "created": "2026-08-01",
-          "topics": [
-            "ai"
+          "products": [
+            "lark",
+            "dola"
           ]
         },
         {
@@ -582,8 +631,8 @@
           "minutes": 20,
           "shared": true,
           "created": "2026-03-31",
-          "topics": [
-            "ai"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -598,8 +647,8 @@
           "minutes": 15,
           "shared": true,
           "created": "2026-03-31",
-          "topics": [
-            "ai"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -614,8 +663,8 @@
           "minutes": 40,
           "shared": true,
           "created": "2025-05-21",
-          "topics": [
-            "tinhnang"
+          "products": [
+            "lark"
           ]
         }
       ]
@@ -623,7 +672,7 @@
     {
       "id": "ho-tro",
       "icon": "🛟",
-      "name": "Hỗ trợ và báo lỗi",
+      "name": "Kiểm tra kỹ thuật và hỗ trợ",
       "template": "dark",
       "tint": false,
       "lead": "Khi khách gặp sự cố, gửi đúng log ngay từ lần đầu sẽ rút ngắn thời gian xử lý rất nhiều.",
@@ -658,8 +707,8 @@
           "minutes": 5,
           "shared": true,
           "created": "2026-08-31",
-          "topics": [
-            "kythuat"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -674,8 +723,8 @@
           "minutes": 5,
           "shared": true,
           "created": "2026-08-28",
-          "topics": [
-            "kythuat"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -690,8 +739,8 @@
           "minutes": 3,
           "shared": true,
           "created": "2025-07-30",
-          "topics": [
-            "kythuat"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -707,8 +756,8 @@
           "minutes": 4,
           "shared": true,
           "created": "2025-07-29",
-          "topics": [
-            "kythuat"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -723,8 +772,8 @@
           "minutes": 2,
           "shared": true,
           "created": "2025-07-29",
-          "topics": [
-            "kythuat"
+          "products": [
+            "lark"
           ]
         },
         {
@@ -739,25 +788,25 @@
           "minutes": 3,
           "shared": true,
           "created": "2025-07-29",
-          "topics": [
-            "kythuat"
+          "products": [
+            "lark"
           ]
         }
       ]
     }
   ],
-  "topics": [
+  "products": [
     {
-      "id": "ai",
-      "label": "Liên quan đến AI"
+      "id": "lark",
+      "label": "Lark",
+      "title": "Thư viện Lark",
+      "door": "Chat, Base, OKR, phê duyệt, quản trị"
     },
     {
-      "id": "kythuat",
-      "label": "Kiểm tra kỹ thuật"
-    },
-    {
-      "id": "tinhnang",
-      "label": "Tính năng của Lark"
+      "id": "dola",
+      "label": "Dola",
+      "title": "Thư viện Dola",
+      "door": "Trợ lý AI cho công việc, dùng ngay trong Lark"
     }
   ]
 }

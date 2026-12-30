@@ -1,6 +1,6 @@
-# Thư viện Lark tiếng Việt
+# Thư viện Lark và Dola tiếng Việt
 
-Trang mục lục một trang cho tài liệu Lark dành cho partner triển khai và khách hàng tại Việt Nam.
+Trang mục lục một trang cho tài liệu Lark và Dola dành cho partner triển khai và khách hàng tại Việt Nam.
 Mỗi thẻ trỏ tới tài liệu gốc trên Lark. Bản thân trang chỉ là mục lục.
 
 Link: https://nixthinh-bit.github.io/lark-vn-library/
@@ -12,8 +12,8 @@ English: [README.md](README.md)
 Nội dung nằm ở `content.json`, không nằm trong HTML. Để thêm hoặc sửa một tài liệu:
 
 1. Sửa `content.json`: mỗi tài liệu có tên, mô tả, đối tượng, mức độ, ngôn ngữ, thời gian đọc,
-   cờ `shared` và ngày `created` (YYYY-MM-DD, ngày tạo node trên wiki). Thẻ trong mỗi nhóm xếp theo `created`, mới nhất lên đầu. Trường `topics` (`ai`, `kythuat`, `tinhnang`)
-   quyết định doc hiện ở tab lọc nào trong 3 tab đầu trang. Có thể thêm tài liệu mới hoặc cả một nhóm mới.
+   cờ `shared` và ngày `created` (YYYY-MM-DD, ngày tạo node trên wiki). Thẻ trong mỗi nhóm xếp theo `created`, mới nhất lên đầu. Trường `products` (`lark`, `dola` hoặc cả hai)
+   quyết định nhãn trên thẻ và việc doc hiện khi chọn Lark hay Dola. `meta.featured` là danh sách bài đứng đầu bộ bài xòe, theo thứ tự. Có thể thêm tài liệu mới hoặc cả một nhóm mới.
 2. Chạy lại build:
 
    ```
@@ -34,9 +34,9 @@ Chỉ cần sửa `build.py` khi muốn đổi màu hoặc thêm một layout se
 
 ## Layout
 
-Bảy nhóm, mỗi nhóm một layout riêng để trang không đọc thành một lưới lặp lại:
-thẻ nổi bật chia đôi, bước đánh số, danh sách dòng, xếp chồng dọc, lưới có tab,
-panel hai cột, và một dải hỗ trợ nền tối.
+Một trang chung cho hai sản phẩm. `#lark` và `#dola` là link gửi được, mở trang đã lọc theo sản phẩm;
+link tới từng mục như `#gia-tri` vẫn dùng được. Ba layout: cặp thẻ định vị kèm khối "khi nào dùng gì",
+lưới thẻ có thể kèm tab, và dải hỗ trợ nền tối.
 
 Một file tự chứa. Không CDN, không font ngoài, không gọi mạng, nên hiển thị giống nhau
 khi xem trong Lark preview.
