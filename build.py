@@ -58,6 +58,7 @@ def _png(name):
 # grows in, shrinks to half and spins fast while over a doc card.
 KV = "data:image/jpeg;base64," + base64.b64encode((HERE / "assets" / "lark-kv-3d.jpg").read_bytes()).decode()
 LOGO = _png("lark-logo.png")
+DOLA = _png("dola-logo.png")
 CUR1, CUR2, CUR_BIG = _png("hand-32.png"), _png("hand-64.png"), _png("hand-64.png")
 CURSOR_CSS = f"""html, body, a, button, [role=tab] {{ cursor: url({CUR1}) 9 1, auto;
   cursor: image-set(url({CUR1}) 1x, url({CUR2}) 2x) 9 1, auto; }}
@@ -250,10 +251,10 @@ for g in data["groups"]:
 all_docs = [d for g in data["groups"] for d in docs_of(g)]
 COUNT = {p: sum(p in d["products"] for d in all_docs) for p in PRODUCT}
 switch = '<a class="sw on" href="#" data-set="" aria-current="true">Tất cả</a>' + "".join(
-    f'<a class="sw" href="#{p}" data-set="{p}">{esc(l)}</a>' for p, l in PRODUCT.items()
+    f'<a class="sw" href="#{p}" data-set="{p}">{f'<img src="{DOLA}" alt="">' if p == "dola" else ""}{esc(l)}</a>' for p, l in PRODUCT.items()
 )
 doors = "".join(
-    f'<a class="door d-{p["id"]}" href="#{p["id"]}" data-set="{p["id"]}"><b>{esc(p["title"])}</b>'
+    f'<a class="door d-{p["id"]}" href="#{p["id"]}" data-set="{p["id"]}"><b><img class="{p["id"]}-ico" src="{DOLA if p["id"] == "dola" else LOGO}" alt="">{esc(p["title"])}</b>'
     f'<span>{esc(p["door"])}</span><i>{COUNT[p["id"]]} tài liệu →</i></a>'
     for p in data["products"]
 )
@@ -538,7 +539,7 @@ footer b {{ color: #cbd3e2; }}
     <div class="kvwrap" id="kvwrap" aria-hidden="true">
       <div class="kv"><img src="{KV}" alt=""></div>
       <div class="chip c1"><img src="{LOGO}" alt="">Lark</div>
-      <div class="chip c2"><span class="dot t"></span>Dola</div>
+      <div class="chip c2"><img class="dola-ico" src="{DOLA}" alt="">Dola</div>
     </div>
   </div>
   <!--RING-->
@@ -760,7 +761,12 @@ body { background: linear-gradient(180deg, #2756d6 0, #1f4cc4 45%, #173b9e 100%)
 footer { padding: 26px 0; }
 @media (max-width: 900px) { .hero { padding-block: 28px 12px; } .section { padding: 36px 0; } }
 /* ============ Lark + Dola ============ */
-:root { --dola: #0a7a6c; --dola-soft: #d5f5ee; --dola-edge: #7fd3c4; }
+:root { --dola: #6b3fc4; --dola-soft: #efe6ff; --dola-edge: #bf94ff; }
+.door b { display: flex; align-items: center; gap: 8px; }
+.door b img { width: 28px; height: 28px; object-fit: contain; border-radius: 8px; }
+.chip img.dola-ico { width: 30px; height: 30px; border-radius: 9px; }
+.sw { display: flex; align-items: center; gap: 6px; }
+.sw img { width: 20px; height: 20px; border-radius: 6px; }
 .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); }
 .badge.p-lark { background: var(--brand-dk); color: #fff; }
 .badge.p-dola { background: var(--dola); color: #fff; }
@@ -769,13 +775,13 @@ footer { padding: 26px 0; }
 .feature .badge.p-dola { background: var(--dola); color: #fff; }
 .card[data-p="dola"], .card[data-p="dola"]:hover { box-shadow: 0 10px 0 var(--dola-edge), 0 34px 36px -20px rgba(0,10,80,.7); }
 .feature[data-p="dola"] { box-shadow: 0 12px 0 var(--dola-edge), 0 38px 40px -20px rgba(0,10,80,.7); }
-.rc.dola .e { background: #a5ded3; } .rc.dola .e1 { background: var(--dola-edge); } .rc.dola .e4 { background: #cdeee7; }
+.rc.dola .e { background: #d3baff; } .rc.dola .e1 { background: var(--dola-edge); } .rc.dola .e4 { background: #e6d9ff; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
 .feature-foot { justify-content: space-between; margin-top: 4px; }
 .btn { margin-top: 0; }
 .whens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
 .when { border-top: 3px solid #a9c2ff; padding-top: 14px; }
-.when.w-dola { border-color: #6fe0cd; } .when.w-both { border-color: #ff8a4c; }
+.when.w-dola { border-color: #c9a6ff; } .when.w-both { border-color: #ff8a4c; }
 .when h3 { font-size: 17px; margin-bottom: 8px; }
 .when ul { padding-left: 18px; color: #dbe5ff; font-size: 14.5px; }
 .when li + li { margin-top: 6px; }
@@ -816,7 +822,7 @@ nav { gap: 20px; }
   .rnav { top: auto; bottom: 0; width: 46px; height: 46px; } .rnav.l { left: calc(50% - 58px); } .rnav.r { right: calc(50% - 58px); }
   .hero p.ring-hint { margin-top: 20px; }
 }
-@media (max-width: 420px) { .logo { font-size: 14.5px; } .sw { padding: 7px 11px; font-size: 13px; } .hero h1 { font-size: 34px; } .door { padding: 14px; } }
+@media (max-width: 420px) { .sw img { display: none; } .logo { font-size: 14.5px; } .sw { padding: 7px 11px; font-size: 13px; } .hero h1 { font-size: 34px; } .door { padding: 14px; } }
 """
 D_JS = """
 (function () {{
